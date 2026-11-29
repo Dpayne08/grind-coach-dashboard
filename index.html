@@ -160,6 +160,70 @@ button:disabled { opacity: .5; cursor: default; }
 .bar.today .d { color: var(--accent); }
 .bar .f { font-size: 10.5px; color: var(--muted); }
 
+/* day picker strip */
+.daystrip { padding: 10px 12px; margin-bottom: 14px; }
+.ds-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ds-top .lbl { font-weight: 700; font-size: 14px; flex: 1; }
+.ds-top button { padding: 4px 10px; font-size: 13px; }
+.ds-top .iconbtn { width: 30px; height: 30px; }
+.ds-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ds-day { background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 6px 0 8px; display: grid; justify-items: center; gap: 2px; font-weight: 600; }
+.ds-day .w { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.ds-day .n { font-size: 17px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.ds-day.today .n { color: var(--accent); }
+.ds-day.on .n { background: var(--text); color: var(--bg); }
+.ds-day .dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--line); }
+.ds-day .dot.good { background: var(--good); border-color: var(--good); }
+.ds-day .dot.warn { background: var(--warn); border-color: var(--warn); }
+.ds-day .dot.bad { background: var(--bad); border-color: var(--bad); }
+.ds-day .dot.part { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
+
+/* day view: time runs down, blocks sized by length */
+.dayview { position: relative; }
+.dv-hr { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.dv-hr span { position: absolute; top: -8px; left: 0; width: 48px; font-size: 11.5px; color: var(--muted); background: var(--panel); padding-right: 4px; font-variant-numeric: tabular-nums; }
+.blk { --gc: var(--g-other); position: absolute; box-sizing: border-box; border-radius: 10px; padding: 5px 6px 5px 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--gc) 13%, var(--panel)); border: 1px solid color-mix(in srgb, var(--gc) 28%, var(--line)); border-left: 4px solid var(--gc);
+  display: flex; align-items: flex-start; gap: 8px; }
+.blk .bx { flex: 1; min-width: 0; }
+.blk .bn { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blk .bt { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.blk .bt .chip { font-size: 11px; padding: 1px 7px; margin-left: 2px; vertical-align: 1px; }
+.blk .ck { align-self: center; margin-left: auto; }
+.blk .gb { align-self: center; }
+.blk.done .bn { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text) 40%, transparent); }
+.blk.miss { background: var(--panel); border-style: dashed; border-left-style: solid; }
+.blk.miss .gb { filter: grayscale(1); opacity: .6; }
+.blk.next { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gc) 55%, transparent); }
+.blk.waiting { box-shadow: 0 0 0 2px var(--warn); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 35%, transparent); } }
+.dv-mark { position: absolute; left: 52px; right: 0; border-top: 1px dashed var(--muted); }
+.dv-mark span { position: absolute; right: 0; top: -10px; font-size: 11.5px; color: var(--muted); background: var(--panel); padding: 0 6px; border-radius: 6px; display: inline-flex; gap: 4px; align-items: center; }
+.dv-now { position: absolute; left: 0; right: 0; border-top: 2px solid var(--bad); z-index: 1; pointer-events: none; }
+.blk { z-index: 2; }
+.dv-now::before { content: ""; position: absolute; left: 46px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+.dv-now span { position: absolute; left: 0; top: -9px; font-size: 11px; font-weight: 700; color: #fff; background: var(--bad); border-radius: 5px; padding: 1px 4px; }
+.dv-empty { color: var(--muted); padding: 20px 0; display: flex; gap: 10px; align-items: center; }
+
+/* check-offs */
+.ck { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--gc) 60%, var(--line)); background: var(--panel);
+  display: grid; place-items: center; padding: 0; color: transparent; cursor: pointer; font-size: 17px; }
+.ck:hover { color: color-mix(in srgb, var(--gc) 60%, transparent); }
+.ck.done { background: var(--gc); border-color: var(--gc); color: var(--block-ink); }
+:root[data-scheme="clean"] .ck.done, :root[data-scheme="midnight"] .ck.done, :root[data-scheme="sand"] .ck.done { color: var(--panel); }
+.ck.skip { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.blk[data-can] { cursor: pointer; }
+.chip.sync::after { content: " · syncing"; font-weight: 500; opacity: .8; }
+.hero .actions .primary { display: inline-flex; align-items: center; gap: 6px; }
+dialog.sheet { max-width: 420px; padding: 18px; border-radius: 18px; }
+dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
+.sheet-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+.sheet-head .big { font-size: 22px; font-weight: 800; }
+.sheet-head .when { color: var(--muted); font-weight: 600; }
+.sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.big-btn { padding: 14px; font-size: 16px; display: inline-flex; justify-content: center; align-items: center; gap: 6px; border-radius: 12px; }
+@media (max-width: 720px) { dialog.sheet { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } }
+
 /* ---------- STATS ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .kpi { background: var(--panel-2); border-radius: 10px; padding: 12px; }
@@ -211,7 +275,7 @@ details.rem > summary .m { font-size: 12.5px; color: var(--muted); }
 details.rem > summary .chev { color: var(--muted); transition: transform .15s; }
 details.rem[open] > summary .chev { transform: rotate(90deg); }
 .rem-body { padding: 0 12px 12px; }
-.rem-grid { display: grid; gap: 10px; grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr; }
+.rem-grid { display: grid; gap: 10px; grid-template-columns: 2fr 1fr 1fr 1.4fr 1fr 1fr; }
 .rem-grid .full { grid-column: 1 / -1; }
 @media (max-width: 720px) { .rem-grid { grid-template-columns: 1fr 1fr; } .rem-grid .name { grid-column: 1 / -1; } }
 .days { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
@@ -307,12 +371,13 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
 
   <!-- TODAY -->
   <section class="view hidden" data-view="today">
+    <div class="card daystrip" id="dayStrip"></div>
     <div class="today-grid">
       <div class="stack">
         <div class="card hero" id="hero"></div>
         <div class="card">
-          <h2>Today's plan <span class="sub" id="todaySub"></span></h2>
-          <ul class="timeline" id="timeline"></ul>
+          <h2 id="dayTitle">Today's plan</h2>
+          <div class="dayview" id="dayView"></div>
         </div>
       </div>
       <div class="stack">
@@ -431,6 +496,15 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   <a href="#settings" data-v="settings"><i class="ti ti-settings"></i>Settings</a>
 </nav>
 
+<dialog id="markSheet" class="sheet">
+  <div class="sheet-head" id="sheetHead"></div>
+  <div class="sheet-btns">
+    <button class="primary big-btn" id="sheetDone" data-sheet="done"><i class="ti ti-check"></i> Done</button>
+    <button class="big-btn" id="sheetSkip" data-sheet="skip"><i class="ti ti-x"></i> Skip</button>
+  </div>
+  <button class="ghost" data-sheet="cancel" style="width:100%;margin-top:6px">Cancel</button>
+  <div class="hint" style="text-align:center;margin-top:6px">Your coach logs it on its next check-in (within ~30 min) and stops the re-pings.</div>
+</dialog>
 <dialog id="demoDialog">
   <h2>Demo mode: this is what Save would commit</h2>
   <pre id="demoOut"></pre>
@@ -466,6 +540,7 @@ const PERS = [
 ];
 
 let cfg = null, state = null, loadedText = "", sha = null, view = "today", botRun = null;
+let inbox = [];   // check-offs made here that the bot applies on its next run
 
 // ---------- small helpers ----------
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "goal";
@@ -509,6 +584,8 @@ function setScheme(id, announce) {
     document.body.appendChild(t); setTimeout(() => t.remove(), 1200);
   }
 }
+const fmtLen = (m) => m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`;
+const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const toMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
 function fmt12(t) {
   const [h, m] = String(t).split(":").map(Number);
@@ -561,7 +638,14 @@ const scheduledOn = (ds) => cfg.reminders.filter((r) => daysToSet(r.days).has(wd
 // ---------- status of one goal on one day (mirrors the bot's rules) ----------
 function entry(ds, key) { return state?.days?.[ds]?.reminders?.[key]; }
 function startedDate() { return state?.started_at ? state.started_at.slice(0, 10) : null; }
+function pendingMark(ds, key) {
+  const seen = state?.inbox_seen || {};
+  const mine = inbox.filter((x) => x.date === ds && x.key === key && !seen[x.id]);
+  return mine[mine.length - 1] || null;
+}
 function statusFor(ds, r, now) {
+  const pm = pendingMark(ds, slug(r.name));
+  if (pm) return { s: pm.action, syncing: true };
   const e = entry(ds, slug(r.name));
   if (e) {
     if (["done", "skip", "stale"].includes(e.status)) return { s: e.status };
@@ -626,6 +710,8 @@ ok_percent = ${c.ok_percent}
 #  REMINDERS
 #  name           Shows in messages. "done gym" matches any word of it.
 #  time           24-hour "HH:MM". A time belongs to the day it's on.
+#  minutes        How long it takes, for the dashboard's day view
+#                 (0 = a single moment, like waking up).
 #  days           "daily", "weekdays", "weekends", or a list such as
 #                 ["sun", "mon", "tue"]
 #  message        What the reminder says. Give a list of lines and the
@@ -642,6 +728,7 @@ ok_percent = ${c.ok_percent}
 [[reminders]]
 name = ${q(r.name)}
 time = ${q(r.time)}
+minutes = ${r.minutes}
 days = ${writeDays(r.days)}
 message = ${writeMsg(r.message)}
 nag_every_min = ${r.nag_every_min}
@@ -660,6 +747,9 @@ max_nags = ${r.max_nags}
   return s;
 }
 
+function defaultMinutes(name) {
+  return { gym: 60, class: 60, meal: 30, work: 60 }[catFor(name).k] || 0;
+}
 function normalize(raw) {
   const p = raw.personality || {};
   return {
@@ -670,6 +760,7 @@ function normalize(raw) {
     ok_percent: Number(raw.ok_percent ?? 50),
     reminders: (raw.reminders || []).map((r) => ({
       name: String(r.name ?? ""), time: String(r.time ?? "08:00"),
+      minutes: r.minutes != null ? Number(r.minutes) : defaultMinutes(String(r.name ?? "")),
       days: Array.isArray(r.days) ? r.days.map(String) : String(r.days ?? "daily"),
       message: (Array.isArray(r.message) ? r.message : [r.message ?? ""]).map(String),
       nag_every_min: Number(r.nag_every_min ?? 30), max_nags: Number(r.max_nags ?? 2),
@@ -691,6 +782,7 @@ function validate(c) {
     if (!r.name.trim()) errs.push(`Reminder #${i + 1} needs a name.`);
     if (!r.message.length) errs.push(`${label}: add at least one message.`);
     if (!hhmm.test(r.time)) errs.push(`${label}: time must be HH:MM.`);
+    if (!(Number.isInteger(r.minutes) && r.minutes >= 0 && r.minutes <= 720)) errs.push(`${label}: length must be 0–720 minutes.`);
     const set = daysToSet(r.days);
     if (!set.size) errs.push(`${label}: pick at least one day.`);
     if (!(Number.isInteger(r.nag_every_min) && r.nag_every_min >= 5 && r.nag_every_min <= 720)) errs.push(`${label}: re-ping every 5–720 min.`);
@@ -739,9 +831,10 @@ async function fetchAll({ withConfig }) {
     stateText = await (await fetch("demo/state.json", { cache: "no-store" })).text();
     botRun = { at: Date.now() - 6 * 60000, ok: true, exact: true };
   } else {
-    const tasks = [gh("contents/state.json").catch(() => null), botStatus()];
+    const tasks = [gh("contents/state.json").catch(() => null), botStatus(), gh("contents/inbox.json").catch(() => null)];
     if (withConfig) tasks.push(gh("contents/config.toml"));
-    const [st, run, c] = await Promise.all(tasks);
+    const [st, run, ib, c] = await Promise.all(tasks);
+    try { inbox = ib ? JSON.parse(b64decode(ib.content)) : []; } catch { inbox = []; }
     stateText = st ? b64decode(st.content) : "{}";
     botRun = run;
     if (c) { sha = c.sha; cfgText = b64decode(c.content); }
@@ -786,6 +879,7 @@ function route() {
   document.querySelectorAll("[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === view));
   $("saveMsg").innerHTML = "";
   if (view !== "settings") hideQr();
+  if (view !== "today") selDay = null;
   renderAll();
   window.scrollTo(0, 0);
 }
@@ -836,8 +930,10 @@ function renderToday() {
     hero.innerHTML = `${dateLine}<div class="label warn"><i class="ti ti-hourglass"></i> Waiting on you</div>
       <div class="bigrow">${gb(w.r.name, "lg")}<div><div class="big">${esc(w.r.name)}${more}</div>
       <div class="when">Due ${fmt12(w.r.time)}${nagTxt}</div></div></div>
-      <div class="quote">Answer in Telegram: tap ✅ Done or ❌ Skip, or type <b>done ${esc(w.r.name.split(/\s+/).pop().toLowerCase())}</b>.</div>
-      ${tgBtn ? `<div class="actions">${tgBtn}</div>` : ""}${progress}`;
+      <div class="actions">
+        <button class="primary big-btn" data-mark="done" data-date="${now.date}" data-key="${slug(w.r.name)}"><i class="ti ti-check"></i> Mark done</button>
+        <button class="big-btn" data-mark="skip" data-date="${now.date}" data-key="${slug(w.r.name)}"><i class="ti ti-x"></i> Skip</button>${tgBtn}</div>
+      <div class="hint" style="margin-top:8px">Or tap ✅ / ❌ under the reminder in Telegram.</div>${progress}`;
   } else if (next) {
     const line = next.r.message[Math.floor((Date.now() / 3.6e6) % next.r.message.length)] || "";
     hero.style.setProperty("--hc", gcolor(next.r.name));
@@ -845,7 +941,7 @@ function renderToday() {
       <div class="bigrow">${gb(next.r.name, "lg")}<div><div class="big">${esc(next.r.name)}</div>
       <div class="when">${fmt12(next.r.time)}</div></div></div>
       ${line ? `<div class="quote">“${esc(line.replaceAll("{name}", next.r.name))}”</div>` : ""}
-      ${tgBtn ? `<div class="actions">${tgBtn}</div>` : ""}${progress}`;
+      <div class="actions"><button data-mark="done" data-date="${now.date}" data-key="${slug(next.r.name)}"><i class="ti ti-check"></i> Already done</button>${tgBtn}</div>${progress}`;
   } else {
     hero.style.setProperty("--hc", "var(--good)");
     const tomorrow = scheduledOn(addDays(now.date, 1))[0];
@@ -858,19 +954,13 @@ function renderToday() {
       ${tgBtn ? `<div class="actions">${tgBtn}</div>` : ""}${progress}`;
   }
 
-  // timeline
-  $("todaySub").textContent = list.length ? `· ${list.length} goals` : "";
-  const rows = list.map((x) => ({ min: toMin(x.r.time), html: (() => {
-    const s = x.st.s;
-    const chip = s === "upcoming" ? `<span class="chip">${fmtIn(x.st.inMin)}</span>`
-      : s === "waiting" ? `<span class="chip waiting">Waiting${x.st.max ? ` · ${x.st.nags}/${x.st.max}` : ""}</span>`
-      : `<span class="chip ${s}">${CHIP[s]}</span>`;
-    const cls = [x === next ? "next" : "", ["done", "skip", "missed", "stale"].includes(s) ? "past-done" : ""].join(" ");
-    return `<li class="${cls}"><span class="t">${fmt12(x.r.time)}</span><span class="e">${gb(x.r.name)}</span><span class="n">${esc(x.r.name)}</span>${chip}</li>`;
-  })() }));
-  rows.push({ min: recapMin, html: `<li class="recap"><span class="t">${fmt12(cfg.recap_time)}</span><span class="e">${iconBlock("notes", "var(--muted)")}</span><span class="n">Nightly recap</span><span class="chip">${recapMin > now.mins ? fmtIn(recapMin - now.mins) : "Sent"}</span></li>` });
-  rows.sort((a, b) => a.min - b.min);
-  $("timeline").innerHTML = list.length ? rows.map((r) => r.html).join("") : `<li><span></span><span class="e">${iconBlock("beach", "var(--muted)")}</span><span class="n" style="color:var(--muted)">No goals scheduled today.</span><span></span></li>`;
+  // day picker + day view (you can look at any day; the hero card always means today)
+  renderDayStrip(now);
+  const ds = selDay || now.date;
+  $("dayTitle").innerHTML = ds === now.date ? `Today's plan` :
+    `${esc(prettyDay(ds, { weekday: "long", month: "short", day: "numeric" }))} <span class="sub">· ${ds < now.date ? "results" : "planned"}</span>`;
+  renderDayView(ds, now, next);
+  if (ds !== now.date) renderDaySummary(ds, now);
 
   // streaks, most at stake first
   const goals = state.summary?.goals?.length ? state.summary.goals
@@ -907,6 +997,173 @@ function renderToday() {
       <span class="f">${x.t ? `${x.d}/${x.t}` : "·"}</span>
       <span class="d">${prettyDay(x.ds, { weekday: "narrow" })}</span></div>`).join("")}</div>`;
 }
+
+// ---------- day picker strip ----------
+let selDay = null;                       // null = today
+function dayResult(ds, now) {
+  let d = 0, t = 0;
+  for (const r of scheduledOn(ds)) {
+    const x = statusFor(ds, r, now).s;
+    if (["done", "skip", "missed"].includes(x)) { t++; if (x === "done") d++; }
+  }
+  return { d, t };
+}
+function renderDayStrip(now) {
+  const sel = selDay || now.date;
+  const mon = addDays(sel, -((new Date(sel + "T12:00:00Z").getUTCDay() + 6) % 7));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+  const thisWeek = days.includes(now.date);
+  const label = thisWeek ? "This week" : `${prettyDay(days[0], { month: "short", day: "numeric" })} – ${prettyDay(days[6], { month: "short", day: "numeric" })}`;
+  $("dayStrip").innerHTML = `<div class="ds-top"><span class="lbl">${label}</span>
+      ${sel !== now.date ? `<button data-go="today">Today</button>` : ""}
+      <button class="iconbtn" data-go="-7" aria-label="Previous week"><i class="ti ti-chevron-left"></i></button>
+      <button class="iconbtn" data-go="7" aria-label="Next week"><i class="ti ti-chevron-right"></i></button></div>
+    <div class="ds-days">${days.map((ds) => {
+      let dot = "";
+      if (ds < now.date) { const { d, t } = dayResult(ds, now); dot = !t ? "" : d === t ? "good" : d / t >= 0.5 ? "warn" : "bad"; }
+      else if (ds === now.date) { const { d, t } = dayResult(ds, now); dot = t && d === t && !scheduledOn(ds).some((r) => statusFor(ds, r, now).s === "upcoming") ? "good" : "part"; }
+      return `<button class="ds-day${ds === sel ? " on" : ""}${ds === now.date ? " today" : ""}" data-day="${ds}" aria-label="${esc(prettyDay(ds))}">
+        <span class="w">${prettyDay(ds, { weekday: "short" }).slice(0, 3)}</span><span class="n">${Number(ds.slice(8))}</span><span class="dot ${dot}"></span></button>`;
+    }).join("")}</div>`;
+}
+$("dayStrip").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const now = nowP();
+  if (b.dataset.day) selDay = b.dataset.day === now.date ? null : b.dataset.day;
+  else if (b.dataset.go === "today") selDay = null;
+  else if (b.dataset.go) { const t = addDays(selDay || now.date, Number(b.dataset.go)); selDay = t === now.date ? null : t; }
+  renderToday();
+});
+
+// ---------- day view ----------
+function renderDayView(ds, now, next) {
+  const isToday = ds === now.date, past = ds < now.date;
+  const PX = 52 / 60, MINH = 44;          // 52 px per hour; short items still get room for their name
+  const items = scheduledOn(ds).map((r) => ({ r, st: statusFor(ds, r, now), start: toMin(r.time), len: r.minutes || 0 }));
+  const recap = toMin(cfg.recap_time);
+  if (!items.length) { $("dayView").style.height = ""; $("dayView").innerHTML = `<div class="dv-empty">${iconBlock("beach", "var(--muted)")} No goals scheduled ${isToday ? "today" : "this day"}.</div>`; return; }
+  let lo = Math.min(...items.map((i) => i.start), recap);
+  let hi = Math.max(...items.map((i) => i.start + Math.max(i.len, MINH / PX)), recap + 20);
+  if (isToday) { lo = Math.min(lo, now.mins); hi = Math.max(hi, now.mins + 20); }
+  lo = Math.max(0, Math.floor(lo / 60) * 60 - 30); hi = Math.min(24 * 60, Math.ceil(hi / 60) * 60);
+  // side-by-side columns only where items would overlap on screen
+  let cluster = null, clusterEnd = -1;
+  const clusters = [];
+  for (const it of items) {
+    it.vEnd = it.start + Math.max(it.len, MINH / PX);
+    if (it.start >= clusterEnd) { cluster = []; clusters.push(cluster); clusterEnd = -1; }
+    cluster.push(it); clusterEnd = Math.max(clusterEnd, it.vEnd);
+  }
+  for (const cl of clusters) {
+    const ends = [];
+    for (const it of cl) { let c = ends.findIndex((e) => e <= it.start); if (c < 0) { c = ends.length; ends.push(0); } ends[c] = it.vEnd; it.col = c; }
+    cl.forEach((it) => (it.ncol = ends.length));
+  }
+  const y = (m) => Math.round((m - lo) * PX);
+  let html = "";
+  for (let h = Math.ceil(lo / 60) * 60; h <= hi; h += 60) html += `<div class="dv-hr" style="top:${y(h)}px"><span${isToday && Math.abs(h - now.mins) < 20 ? ' style="visibility:hidden"' : ""}>${h === 1440 ? "12 AM" : fmt12(hhmm(h)).replace(":00", "")}</span></div>`;
+  for (const it of items) {
+    const s = it.st.s;
+    const can = canMark(ds, now) && s !== "off";
+    const chip = isToday && s === "upcoming" ? ` · ${fmtIn(it.st.inMin)}`
+      : s === "upcoming" ? ""
+      : s === "waiting" ? `<span class="chip waiting">Waiting${it.st.max ? ` ${it.st.nags}/${it.st.max}` : ""}</span>`
+      : s === "done" ? (it.st.syncing ? `<span class="chip done sync">Done</span>` : "")
+      : `<span class="chip ${s}${it.st.syncing ? " sync" : ""}">${CHIP[s]}</span>`;
+    const key = slug(it.r.name);
+    const ck = can ? `<button class="ck ${s === "done" ? "done" : s === "skip" ? "skip" : ""}" data-check data-state="${s}" data-date="${ds}" data-key="${key}"
+      aria-label="${s === "done" ? "Change" : "Mark done"}: ${esc(it.r.name)}"><i class="ti ti-${s === "skip" ? "x" : "check"}"></i></button>`
+      : s === "done" ? `<span class="ck done" aria-hidden="true"><i class="ti ti-check"></i></span>` : "";
+    const cls = ["blk", s === "done" ? "done" : "", ["skip", "missed", "stale"].includes(s) ? "miss" : "", s === "waiting" ? "waiting" : "",
+      isToday && next && it.r === next.r ? "next" : ""].join(" ");
+    const a = fmt12(it.r.time), b = fmt12(hhmm(it.start + it.len));
+    const when = it.len ? (a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`) : a;
+    const w = `(100% - 56px) / ${it.ncol}`;
+    html += `<div class="${cls}" ${can ? `data-can="1" data-date="${ds}" data-key="${key}"` : ""} style="--gc:${gcolor(it.r.name)};top:${y(it.start)}px;height:${Math.max(MINH, Math.round(it.len * PX))}px;left:calc(56px + ${w} * ${it.col});width:calc(${w} - 4px)">
+      ${gb(it.r.name, "sm")}<div class="bx"><div class="bn">${esc(it.r.name)}</div><div class="bt">${when}${chip ? (chip.startsWith(" ·") ? chip : " " + chip) : ""}</div></div>${ck}</div>`;
+  }
+  html += `<div class="dv-mark" style="top:${y(recap)}px"><span><i class="ti ti-notes"></i> Recap ${fmt12(cfg.recap_time)}</span></div>`;
+  if (isToday && now.mins >= lo && now.mins <= hi) html += `<div class="dv-now" style="top:${y(now.mins)}px"><span>${fmt12(hhmm(now.mins)).replace(" AM", "").replace(" PM", "")}</span></div>`;
+  $("dayView").style.height = `${y(hi) + 4}px`;
+  $("dayView").innerHTML = html;
+}
+
+// When you're looking at another day, the top card summarizes that day instead.
+function renderDaySummary(ds, now) {
+  const hero = $("hero");
+  const list = scheduledOn(ds).map((r) => ({ r, st: statusFor(ds, r, now) }));
+  const { d, t } = dayResult(ds, now);
+  const past = ds < now.date;
+  const segs = `<div class="segs">${list.map((x) => `<i style="--gc:${gcolor(x.r.name)}" class="${x.st.s === "done" ? "done" : ["skip", "missed"].includes(x.st.s) ? "bad" : ""}"></i>`).join("")}</div>`;
+  const color = !past ? "var(--accent)" : !t ? "var(--muted)" : d === t ? "var(--good)" : d / t >= 0.5 ? "var(--warn)" : "var(--bad)";
+  hero.className = "card hero"; hero.style.setProperty("--hc", color);
+  hero.innerHTML = `<div class="date">${esc(prettyDay(ds))}</div>
+    <div class="label"><i class="ti ti-${past ? "history" : "calendar-event"}"></i> ${past ? "How that day went" : "Coming up"}</div>
+    <div class="bigrow">${iconBlock(past ? (t && d === t ? "trophy" : "chart-bar") : "calendar", color, "lg")}<div>
+      <div class="big">${past ? (t ? `${d} of ${t} done` : "No results") : `${list.length} goal${list.length === 1 ? "" : "s"} planned`}</div>
+      <div class="when">${past ? (t ? `${Math.round((100 * d) / t)}% that day` : "The bot wasn't running yet") : list[0] ? `First up: ${esc(list[0].r.name)} at ${fmt12(list[0].r.time)}` : ""}</div></div></div>
+    <div class="actions"><button data-back>Back to today</button></div>
+    ${list.length && past ? `<div class="progress">${segs}</div>` : ""}`;
+  hero.querySelector("[data-back]").onclick = () => { selDay = null; renderToday(); };
+}
+
+// ---------- checking things off ----------
+const canMark = (ds, now) => ds <= now.date && ds >= addDays(now.date, -1);
+async function markGoal(ds, key, action) {
+  const r = cfg.reminders.find((x) => slug(x.name) === key);
+  const entryNew = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), date: ds, key, action, at: new Date().toISOString() };
+  inbox = [...inbox, entryNew];                     // show it right away
+  renderAll();
+  toast(`${r ? r.name : key}: ${action === "done" ? "done" : "skipped"}`);
+  if (DEMO) return;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      let cur = [], fsha;
+      try { const f = await gh("contents/inbox.json"); fsha = f.sha; cur = JSON.parse(b64decode(f.content)); }
+      catch (e) { if (e.status !== 404) throw e; }
+      const cutoff = addDays(nowP().date, -7);
+      cur = (Array.isArray(cur) ? cur : []).filter((x) => x.date >= cutoff && x.id !== entryNew.id);
+      cur.push(entryNew);
+      await gh("contents/inbox.json", { method: "PUT", body: JSON.stringify({
+        message: `Check off: ${key} ${action} (${ds})`, content: b64encode(JSON.stringify(cur, null, 1) + "\n"), ...(fsha ? { sha: fsha } : {}) }) });
+      inbox = cur;
+      return;
+    } catch (e) {
+      if (attempt < 2 && [409, 422].includes(e.status)) continue;   // someone saved at the same time; try again
+      inbox = inbox.filter((x) => x.id !== entryNew.id); renderAll();
+      flash(`Couldn't save that check-off: ${e.message}`, true);
+      return;
+    }
+  }
+}
+function toast(text) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1600);
+}
+function openSheet(ds, key) {
+  const r = cfg.reminders.find((x) => slug(x.name) === key); if (!r) return;
+  const now = nowP(), st = statusFor(ds, r, now);
+  $("sheetHead").innerHTML = `${gb(r.name, "lg")}<div><div class="big">${esc(r.name)}</div>
+    <div class="when">${ds === now.date ? "Today" : esc(prettyDay(ds, { weekday: "long" }))} · ${fmt12(r.time)}${st.s === "done" ? " · done" : st.s === "skip" ? " · skipped" : ""}</div></div>`;
+  $("sheetDone").dataset.date = $("sheetSkip").dataset.date = ds;
+  $("sheetDone").dataset.key = $("sheetSkip").dataset.key = key;
+  $("markSheet").showModal();
+}
+$("markSheet").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sheet]");
+  if (e.target === $("markSheet")) return $("markSheet").close();   // tap outside closes
+  if (!b) return;
+  $("markSheet").close();
+  if (b.dataset.sheet !== "cancel") markGoal(b.dataset.date, b.dataset.key, b.dataset.sheet);
+});
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-check]");
+  if (c) { e.stopPropagation(); return c.dataset.state === "done" ? openSheet(c.dataset.date, c.dataset.key) : markGoal(c.dataset.date, c.dataset.key, "done"); }
+  const m = e.target.closest("[data-mark]");
+  if (m) return markGoal(m.dataset.date, m.dataset.key, m.dataset.mark);
+  const blk = e.target.closest(".blk[data-key]");
+  if (blk && blk.dataset.can) openSheet(blk.dataset.date, blk.dataset.key);
+});
 
 // ---------- STATS ----------
 function renderStats() {
@@ -966,11 +1223,12 @@ function renderReminders() {
     const mode = daysMode(r.days), set = daysToSet(r.days);
     return `<details class="rem" data-i="${i}"${openRem === i ? " open" : ""}>
       <summary><span class="e">${gb(r.name)}</span><span class="t">${esc(fmt12(r.time))}</span>
-        <span><span class="n">${esc(r.name || "(no name)")}</span><br><span class="m">${esc(daysLabel(r.days))} · ${r.message.length} line${r.message.length === 1 ? "" : "s"} · ${r.max_nags ? `${r.max_nags} re-ping${r.max_nags === 1 ? "" : "s"}` : "no re-pings"}</span></span>
+        <span><span class="n">${esc(r.name || "(no name)")}</span><br><span class="m">${esc(daysLabel(r.days))}${r.minutes ? ` · ${fmtLen(r.minutes)}` : ""} · ${r.message.length} line${r.message.length === 1 ? "" : "s"} · ${r.max_nags ? `${r.max_nags} re-ping${r.max_nags === 1 ? "" : "s"}` : "no re-pings"}</span></span>
         <span class="chev">›</span></summary>
       <div class="rem-body"><div class="rem-grid">
         <div class="name"><label>Name</label><input data-f="name" value="${esc(r.name)}"></div>
         <div><label>Time</label><input data-f="time" type="time" value="${esc(r.time.padStart(5, "0"))}"></div>
+        <div><label>Length (min)</label><input data-f="minutes" type="number" min="0" max="720" step="5" value="${r.minutes}"></div>
         <div><label>Days</label><select data-f="mode">
           ${["daily", "weekdays", "weekends", "custom"].map((m) => `<option value="${m}"${m === mode ? " selected" : ""}>${m === "custom" ? "Pick days…" : m[0].toUpperCase() + m.slice(1)}</option>`).join("")}
         </select></div>
@@ -1051,7 +1309,7 @@ $("reminders").addEventListener("input", (e) => {
     const v = e.target.value;
     r.days = v === "custom" ? LIST_ORDER.filter((d) => daysToSet(r.days).has(d)) : v;
     openRem = i; renderReminders();
-  } else if (f === "nag_every_min" || f === "max_nags") {
+  } else if (f === "nag_every_min" || f === "max_nags" || f === "minutes") {
     r[f] = e.target.value === "" ? NaN : Number(e.target.value);
   } else if (f === "message") {
     r.message = e.target.value.split("\n").map((l) => l.trim()).filter(Boolean);
