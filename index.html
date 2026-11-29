@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grind Coach</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --panel-2: #f0eee9; --text: #1b1a17; --muted: #6b675f;
+  --line: #e2dfd8; --accent: #e8590c; --accent-ink: #ffffff; --accent-soft: #fde8dc;
+  --good: #2b8a3e; --good-soft: #e3f4e6; --bad: #c92a2a; --bad-soft: #fbe5e5; --warn: #b07a00;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121110; --panel: #1c1b19; --panel-2: #262421; --text: #f1efe9; --muted: #a29d93;
+    --line: #34312c; --accent: #ff7a2e; --accent-ink: #1a0d04; --accent-soft: #3a2214;
+    --good: #5ccb6f; --good-soft: #1c3322; --bad: #ff6b6b; --bad-soft: #3d1d1d; --warn: #f0b429;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121110; --panel: #1c1b19; --panel-2: #262421; --text: #f1efe9; --muted: #a29d93;
+  --line: #34312c; --accent: #ff7a2e; --accent-ink: #1a0d04; --accent-soft: #3a2214;
+  --good: #5ccb6f; --good-soft: #1c3322; --bad: #ff6b6b; --bad-soft: #3d1d1d; --warn: #f0b429;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 800; letter-spacing: .02em; font-size: 18px; text-transform: uppercase; }
+.brand span { color: var(--accent); }
+.spacer { flex: 1; }
+.dirty { color: var(--warn); font-size: 13px; font-weight: 600; }
+main { max-width: 1080px; margin: 0 auto; padding: 16px 16px 80px; }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+h2 .sub { text-transform: none; letter-spacing: 0; font-weight: 400; }
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+input, select, textarea { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+textarea { resize: vertical; min-height: 96px; line-height: 1.4; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); padding: 8px 14px; font-weight: 600; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.ghost { background: transparent; }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: default; }
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.notice { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); font-size: 14px; margin-top: 10px; }
+.notice.err { background: var(--bad-soft); color: var(--bad); white-space: pre-line; }
+.notice.ok { background: var(--good-soft); color: var(--good); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--panel-2); border-radius: 8px; padding: 12px; }
+.stat .n { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.stat .n small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.stat .name { font-weight: 700; margin-bottom: 4px; }
+.stat .meta { font-size: 12.5px; color: var(--muted); }
+.score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.score .big { font-size: 36px; font-weight: 800; color: var(--accent); }
+.tablewrap { overflow-x: auto; margin-top: 14px; }
+table.week { border-collapse: collapse; width: 100%; min-width: 460px; }
+table.week th, table.week td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); font-size: 14px; }
+table.week th:first-child, table.week td:first-child { text-align: left; font-weight: 600; }
+table.week th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.legend { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+/* board */
+.board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.col { background: var(--panel-2); border-radius: 8px; padding: 8px; min-height: 140px; }
+.col.today { outline: 2px solid var(--accent); }
+.col h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.chip { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 4px 6px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.25; }
+.chip b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.chip.recap { border-left-color: var(--muted); }
+@media (max-width: 720px) {
+  .board { grid-template-columns: 1fr; }
+  .col { min-height: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .col h3 { width: 100%; margin: 0; }
+  .chip { margin: 0; }
+}
+
+/* reminders */
+.rem { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: var(--panel); }
+.rem-grid { display: grid; gap: 10px; grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr; }
+.rem-grid .full { grid-column: 1 / -1; }
+@media (max-width: 720px) { .rem-grid { grid-template-columns: 1fr 1fr; } .rem-grid .name { grid-column: 1 / -1; } }
+.days { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.days label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; color: var(--text); background: var(--panel-2); padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.days input { width: auto; }
+.pers { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); max-width: min(760px, 92vw); width: 100%; }
+dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); padding: 10px; border-radius: 8px; font-size: 12.5px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Grind <span>Coach</span></div>
+    <div class="spacer"></div>
+    <span id="dirty" class="dirty hidden">Unsaved changes</span>
+    <button id="saveBtn" class="primary" disabled>Save</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="connectCard">
+    <h2>Connect to your bot repo</h2>
+    <div class="grid g2">
+      <div>
+        <label for="repo">Repository (owner/name)</label>
+        <input id="repo" placeholder="yourname/grind-coach" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <label for="token">Fine-grained GitHub token</label>
+        <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <p class="hint">The token is saved only in this browser (localStorage) and is sent only to api.github.com.
+      Give it access to <b>only</b> your bot repo, with <b>Contents: Read and write</b>.</p>
+    <div class="row">
+      <button id="connectBtn" class="primary">Connect</button>
+      <button id="forgetBtn" class="ghost">Forget token</button>
+    </div>
+    <div id="connectMsg"></div>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card">
+      <h2>Progress <span class="sub" id="asOf"></span></h2>
+      <div id="overview"></div>
+    </section>
+
+    <section class="card">
+      <h2>Weekly board <span class="sub">· preview of your schedule</span></h2>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="card">
+      <h2>Reminders</h2>
+      <div id="reminders"></div>
+      <button id="addRem">+ Add reminder</button>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <div class="grid g2">
+        <div>
+          <label for="tz">Timezone</label>
+          <select id="tz">
+            <option value="America/New_York">School: Boca Raton (America/New_York)</option>
+            <option value="America/Chicago">Home: St. Louis (America/Chicago)</option>
+            <option value="__custom">Other…</option>
+          </select>
+          <input id="tzCustom" class="hidden" placeholder="e.g. America/Denver" style="margin-top:6px">
+        </div>
+        <div>
+          <label for="recap">Nightly recap time</label>
+          <input id="recap" type="time">
+        </div>
+        <div>
+          <label for="maxLate">Max lateness (minutes)</label>
+          <input id="maxLate" type="number" min="5" max="720">
+          <div class="hint">Anything due longer ago than this isn't sent.</div>
+        </div>
+        <div>
+          <label for="great">"Great week" at ≥ %</label>
+          <input id="great" type="number" min="0" max="100">
+        </div>
+        <div>
+          <label for="ok">"OK week" at ≥ %</label>
+          <input id="ok" type="number" min="0" max="100">
+          <div class="hint">Below this counts as a bad week.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Personality <span class="sub">· one line per row, picked at random. {name} becomes the goal's name.</span></h2>
+      <div class="pers" id="pers"></div>
+    </section>
+    <div id="saveMsg"></div>
+  </div>
+</main>
+
+<dialog id="demoDialog">
+  <h2>Demo mode: this is what Save would commit</h2>
+  <pre id="demoOut"></pre>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
+<script type="module">
+import { parse as parseToml } from "https://cdn.jsdelivr.net/npm/smol-toml@1.3.1/+esm";
+
+const DEMO = new URLSearchParams(location.search).has("demo");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];          // board order
+const LIST_ORDER = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];    // order written to the file
+const DAY_LABEL = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" };
+const PERS = [
+  ["intro", "Intro", "First message, and the reply to /start"],
+  ["nag", "Nags", "Re-pings when you don't answer"],
+  ["done", "Done replies", ""],
+  ["skip", "Skip replies", ""],
+  ["unknown", "Didn't understand", ""],
+  ["verdict_great", "Weekly verdict: great", ""],
+  ["verdict_ok", "Weekly verdict: OK", ""],
+  ["verdict_bad", "Weekly verdict: bad", ""],
+];
+
+let cfg = null, state = null, loadedText = "", sha = null;
+
+// ---------- days helpers ----------
+function daysToSet(days) {
+  if (days === "daily") return new Set(WEEK);
+  if (days === "weekdays") return new Set(["mon", "tue", "wed", "thu", "fri"]);
+  if (days === "weekends") return new Set(["sat", "sun"]);
+  if (Array.isArray(days)) return new Set(days.map((d) => String(d).slice(0, 3).toLowerCase()));
+  return new Set();
+}
+function daysMode(days) { return typeof days === "string" ? days : "custom"; }
+
+// ---------- TOML writer (mirrors config.toml's layout) ----------
+const q = (s) => JSON.stringify(String(s));
+function writeDays(d) {
+  if (typeof d === "string") return q(d);
+  const set = daysToSet(d);
+  return "[" + LIST_ORDER.filter((x) => set.has(x)).map(q).join(", ") + "]";
+}
+function writeList(key, arr) {
+  if (!arr.length) return `${key} = []\n`;
+  return `${key} = [\n` + arr.map((l) => `  ${q(l)},\n`).join("") + "]\n";
+}
+function writeMsg(lines) {
+  if (lines.length === 1) return q(lines[0]);
+  return "[\n" + lines.map((l) => `  ${q(l)},\n`).join("") + "]";
+}
+function toToml(c) {
+  let s = `# ============================================================
+#  GRIND COACH SETTINGS
+#  Edit this file (or use the dashboard) and commit it. The bot
+#  picks up changes on its next run, within about 30 minutes.
+#  Saving from the dashboard rewrites this file in this same
+#  layout, so any extra keys or comments you add by hand get dropped.
+# ============================================================
+
+# Your timezone. At school (Boca Raton): "America/New_York"
+#                At home (St. Louis):    "America/Chicago"
+timezone = ${q(c.timezone)}
+
+# When the nightly recap arrives (24-hour "HH:MM").
+recap_time = ${q(c.recap_time)}
+
+# Never send a reminder, nag, or recap more than this many minutes
+# after it was due. GitHub sometimes runs late or skips runs.
+max_late_minutes = ${c.max_late_minutes}
+
+# Sunday weekly verdict: the score (% done over the last 7 days) you
+# need for each verdict. Anything below ok_percent is a bad week.
+great_percent = ${c.great_percent}
+ok_percent = ${c.ok_percent}
+
+# ------------------------------------------------------------
+#  REMINDERS
+#  name           Shows in messages. "done gym" matches any word of it.
+#  time           24-hour "HH:MM". A time belongs to the day it's on.
+#  days           "daily", "weekdays", "weekends", or a list such as
+#                 ["sun", "mon", "tue"]
+#  message        What the reminder says. Give a list of lines and the
+#                 bot picks a different one each time.
+#  nag_every_min  How often to re-ping if you don't answer. The bot
+#                 checks every 30 min, so values under 30 won't nag faster.
+#  max_nags       The most re-pings it sends (0 = never re-ping).
+#  Two reminders can share a name (like "Wake up" below) if they're on
+#  different days. They count as one goal for streaks.
+# ------------------------------------------------------------
+`;
+  for (const r of c.reminders) {
+    s += `
+[[reminders]]
+name = ${q(r.name)}
+time = ${q(r.time)}
+days = ${writeDays(r.days)}
+message = ${writeMsg(r.message)}
+nag_every_min = ${r.nag_every_min}
+max_nags = ${r.max_nags}
+`;
+  }
+  s += `
+# ------------------------------------------------------------
+#  PERSONALITY
+#  One line is picked at random each time. {name} is replaced
+#  with the goal's name, in any line.
+# ------------------------------------------------------------
+[personality]
+`;
+  for (const [k] of PERS) s += writeList(k, c.personality[k] || []);
+  return s;
+}
+
+// ---------- normalize parsed TOML into the editor model ----------
+function normalize(raw) {
+  const p = raw.personality || {};
+  return {
+    timezone: raw.timezone || "America/New_York",
+    recap_time: raw.recap_time || "22:00",
+    max_late_minutes: Number(raw.max_late_minutes ?? 120),
+    great_percent: Number(raw.great_percent ?? 80),
+    ok_percent: Number(raw.ok_percent ?? 50),
+    reminders: (raw.reminders || []).map((r) => ({
+      name: String(r.name ?? ""), time: String(r.time ?? "08:00"),
+      days: Array.isArray(r.days) ? r.days.map(String) : String(r.days ?? "daily"),
+      message: (Array.isArray(r.message) ? r.message : [r.message ?? ""]).map(String), nag_every_min: Number(r.nag_every_min ?? 30),
+      max_nags: Number(r.max_nags ?? 2),
+    })),
+    personality: Object.fromEntries(PERS.map(([k]) => [k, (Array.isArray(p[k]) ? p[k] : p[k] ? [p[k]] : []).map(String)])),
+  };
+}
+
+function validate(c) {
+  const errs = [];
+  const hhmm = /^([01]?\d|2[0-3]):[0-5]\d$/;
+  if (!hhmm.test(c.recap_time)) errs.push("Recap time must be HH:MM.");
+  if (!(c.max_late_minutes >= 5 && c.max_late_minutes <= 720)) errs.push("Max lateness must be 5–720 minutes.");
+  for (const k of ["great_percent", "ok_percent"]) if (!(c[k] >= 0 && c[k] <= 100)) errs.push(`${k} must be 0–100.`);
+  if (!c.timezone.includes("/")) errs.push("Timezone should look like America/New_York.");
+  const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const perDay = {};
+  c.reminders.forEach((r, i) => {
+    const label = r.name.trim() || `Reminder #${i + 1}`;
+    if (!r.name.trim()) errs.push(`Reminder #${i + 1} needs a name.`);
+    if (!r.message.length) errs.push(`${label}: add at least one message.`);
+    if (!hhmm.test(r.time)) errs.push(`${label}: time must be HH:MM.`);
+    const set = daysToSet(r.days);
+    if (!set.size) errs.push(`${label}: pick at least one day.`);
+    if (!(Number.isInteger(r.nag_every_min) && r.nag_every_min >= 5 && r.nag_every_min <= 720)) errs.push(`${label}: re-ping every 5–720 min.`);
+    if (!(Number.isInteger(r.max_nags) && r.max_nags >= 0 && r.max_nags <= 20)) errs.push(`${label}: max re-pings 0–20.`);
+    for (const d of set) {
+      const key = d + "|" + slug(r.name);
+      if (perDay[key]) errs.push(`"${r.name}" is on ${DAY_LABEL[d]} twice. Rename one or change its days.`);
+      perDay[key] = true;
+    }
+  });
+  return errs;
+}
+
+// ---------- GitHub API ----------
+function b64decode(b64) {
+  const bin = atob(b64.replace(/\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+function b64encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = ""; for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+async function gh(path, opts = {}) {
+  const res = await fetch(`https://api.github.com/repos/${store.get("gc_repo")}/${path}`, {
+    ...opts, cache: "no-store",
+    headers: { Authorization: `Bearer ${store.get("gc_token")}`, Accept: "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) },
+  });
+  if (!res.ok) {
+    let msg = `GitHub said ${res.status}`;
+    try { msg += ": " + (await res.json()).message; } catch {}
+    if (res.status === 401) msg += " (token wrong or expired)";
+    if (res.status === 404) msg += " (check the repo name and that the token can access it)";
+    if (res.status === 409 || res.status === 422) msg += " (the file changed since you loaded it; reload the page)";
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+async function load() {
+  let cfgText, stateText;
+  if (DEMO) {
+    cfgText = await (await fetch("demo/config.toml", { cache: "no-store" })).text();
+    stateText = await (await fetch("demo/state.json", { cache: "no-store" })).text();
+  } else {
+    const c = await gh("contents/config.toml");
+    sha = c.sha; cfgText = b64decode(c.content);
+    try { stateText = b64decode((await gh("contents/state.json")).content); } catch { stateText = "{}"; }
+  }
+  loadedText = cfgText;
+  cfg = normalize(parseToml(cfgText));
+  try { state = JSON.parse(stateText); } catch { state = {}; }
+  $("connectCard").classList.toggle("hidden", true);
+  $("app").classList.remove("hidden");
+  renderAll();
+}
+
+// ---------- rendering ----------
+const ICON = { done: "✅", skip: "❌", missed: "❌", waiting: "⏳", stale: "⏸", later: "🕒", none: "·" };
+function renderOverview() {
+  const s = state.summary;
+  if (!s || !s.goals?.length) {
+    $("overview").innerHTML = `<p class="hint">No results yet. They show up after the bot's first reminders.</p>`;
+    $("asOf").textContent = ""; return;
+  }
+  $("asOf").textContent = `· as of the bot's last run, ${s.as_of}`;
+  const wk = s.week || {};
+  let html = `<div class="score"><span class="big">${wk.percent ?? "–"}${wk.percent != null ? "%" : ""}</span>
+    <span>last 7 days · ${wk.done ?? 0} of ${wk.total ?? 0} done</span></div><div class="stats">`;
+  for (const g of s.goals) {
+    html += `<div class="stat"><div class="name">${esc(g.name)}</div>
+      <div class="n">🔥 ${g.streak}<small> day${g.streak === 1 ? "" : "s"}</small></div>
+      <div class="meta">best ${g.best} · ${g.rate == null ? "no data" : g.rate + "% done"} (${g.done}/${g.total})</div></div>`;
+  }
+  html += `</div><div class="tablewrap"><table class="week"><thead><tr><th>Goal</th>`;
+  for (const d of s.last7.dates) {
+    const dt = new Date(d + "T12:00:00");
+    html += `<th>${dt.toLocaleDateString(undefined, { weekday: "short" })}<br>${dt.getDate()}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+  for (const g of s.goals) {
+    html += `<tr><td>${esc(g.name)}</td>` + (s.last7.cells[g.key] || []).map((c) => `<td title="${c}">${ICON[c] || "·"}</td>`).join("") + `</tr>`;
+  }
+  html += `</tbody></table></div><div class="legend">✅ done · ❌ skipped or no answer · ⏳ waiting · 🕒 later today · ⏸ bot ran too late · · not scheduled</div>`;
+  $("overview").innerHTML = html;
+}
+
+function fmt12(t) {
+  const [h, m] = t.split(":").map(Number);
+  if (Number.isNaN(h)) return t;
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+function renderBoard() {
+  const todayKey = WEEK[(new Date().getDay() + 6) % 7];
+  $("board").innerHTML = WEEK.map((d) => {
+    const items = cfg.reminders.filter((r) => daysToSet(r.days).has(d)).map((r) => ({ t: r.time, n: r.name, recap: false }));
+    items.push({ t: cfg.recap_time, n: "🌙 Recap", recap: true });
+    items.sort((a, b) => a.t.padStart(5, "0").localeCompare(b.t.padStart(5, "0")));
+    return `<div class="col${d === todayKey ? " today" : ""}"><h3>${DAY_LABEL[d]}</h3>` +
+      items.map((i) => `<div class="chip${i.recap ? " recap" : ""}"><b>${esc(fmt12(i.t))}</b>${esc(i.n || "(no name)")}</div>`).join("") + `</div>`;
+  }).join("");
+}
+
+function renderReminders() {
+  $("reminders").innerHTML = cfg.reminders.map((r, i) => {
+    const mode = daysMode(r.days), set = daysToSet(r.days);
+    return `<div class="rem" data-i="${i}">
+      <div class="rem-grid">
+        <div class="name"><label>Name</label><input data-f="name" value="${esc(r.name)}"></div>
+        <div><label>Time</label><input data-f="time" type="time" value="${esc(r.time.padStart(5, "0"))}"></div>
+        <div><label>Days</label><select data-f="mode">
+          ${["daily", "weekdays", "weekends", "custom"].map((m) => `<option value="${m}"${m === mode ? " selected" : ""}>${m === "custom" ? "Pick days…" : m[0].toUpperCase() + m.slice(1)}</option>`).join("")}
+        </select></div>
+        <div><label>Re-ping every (min)</label><input data-f="nag_every_min" type="number" min="5" max="720" value="${r.nag_every_min}"></div>
+        <div><label>Max re-pings</label><input data-f="max_nags" type="number" min="0" max="20" value="${r.max_nags}"></div>
+        <div class="full${mode === "custom" ? "" : " hidden"}"><div class="days">
+          ${WEEK.map((d) => `<label><input type="checkbox" data-day="${d}"${set.has(d) ? " checked" : ""}>${DAY_LABEL[d]}</label>`).join("")}
+        </div></div>
+        <div class="full"><label>Messages <span class="hint">· one per line, a random one is sent each time (${r.message.filter(Boolean).length})</span></label>
+          <textarea data-f="message" rows="${Math.min(8, Math.max(2, r.message.length + 1))}">${esc(r.message.join("\n"))}</textarea></div>
+      </div>
+      <div class="row" style="margin-top:8px; justify-content:flex-end">
+        <button class="ghost" data-act="up"${i === 0 ? " disabled" : ""}>↑</button>
+        <button class="ghost" data-act="down"${i === cfg.reminders.length - 1 ? " disabled" : ""}>↓</button>
+        <button class="ghost danger" data-act="del">Delete</button>
+      </div></div>`;
+  }).join("") || `<p class="hint">No reminders yet.</p>`;
+}
+
+function renderSettings() {
+  const known = ["America/New_York", "America/Chicago"].includes(cfg.timezone);
+  $("tz").value = known ? cfg.timezone : "__custom";
+  $("tzCustom").classList.toggle("hidden", known);
+  $("tzCustom").value = known ? "" : cfg.timezone;
+  $("recap").value = cfg.recap_time.padStart(5, "0");
+  $("maxLate").value = cfg.max_late_minutes;
+  $("great").value = cfg.great_percent;
+  $("ok").value = cfg.ok_percent;
+}
+
+function renderPers() {
+  $("pers").innerHTML = PERS.map(([k, label, hint]) => `<div>
+    <label for="p_${k}">${label} <span class="count">(${cfg.personality[k].length})</span></label>
+    <textarea id="p_${k}" data-p="${k}" rows="${Math.max(3, cfg.personality[k].length + 1)}">${esc(cfg.personality[k].join("\n"))}</textarea>
+    ${hint ? `<div class="hint">${hint}</div>` : ""}</div>`).join("");
+}
+
+function renderAll() { renderOverview(); renderBoard(); renderReminders(); renderSettings(); renderPers(); markDirty(); }
+function markDirty() {
+  const dirty = toToml(cfg) !== loadedText;
+  $("dirty").classList.toggle("hidden", !dirty);
+  $("saveBtn").disabled = !dirty && !DEMO;
+}
+
+// ---------- editing ----------
+$("reminders").addEventListener("input", (e) => {
+  const box = e.target.closest(".rem"); if (!box) return;
+  const r = cfg.reminders[+box.dataset.i], f = e.target.dataset.f;
+  if (e.target.dataset.day) {
+    const set = new Set([...box.querySelectorAll("[data-day]")].filter((x) => x.checked).map((x) => x.dataset.day));
+    r.days = LIST_ORDER.filter((d) => set.has(d));
+  } else if (f === "mode") {
+    const v = e.target.value;
+    r.days = v === "custom" ? LIST_ORDER.filter((d) => daysToSet(r.days).has(d)) : v;
+    renderReminders();
+  } else if (f === "nag_every_min" || f === "max_nags") {
+    r[f] = e.target.value === "" ? NaN : Number(e.target.value);
+  } else if (f === "message") {
+    r.message = e.target.value.split("\n").map((l) => l.trim()).filter(Boolean);
+  } else if (f) {
+    r[f] = e.target.value;
+  }
+  renderBoard(); markDirty();
+});
+$("reminders").addEventListener("click", (e) => {
+  const act = e.target.dataset.act; if (!act) return;
+  const i = +e.target.closest(".rem").dataset.i, R = cfg.reminders;
+  if (act === "del" && confirm(`Delete "${R[i].name}"? (Nothing is saved until you press Save.)`)) R.splice(i, 1);
+  if (act === "up" && i > 0) [R[i - 1], R[i]] = [R[i], R[i - 1]];
+  if (act === "down" && i < R.length - 1) [R[i + 1], R[i]] = [R[i], R[i + 1]];
+  renderReminders(); renderBoard(); markDirty();
+});
+$("addRem").onclick = () => {
+  cfg.reminders.push({ name: "New goal", time: "12:00", days: "daily", message: ["Time to handle it."], nag_every_min: 30, max_nags: 2 });
+  renderReminders(); renderBoard(); markDirty();
+};
+$("tz").onchange = () => {
+  const custom = $("tz").value === "__custom";
+  $("tzCustom").classList.toggle("hidden", !custom);
+  cfg.timezone = custom ? ($("tzCustom").value.trim() || cfg.timezone) : $("tz").value;
+  markDirty();
+};
+$("tzCustom").oninput = () => { cfg.timezone = $("tzCustom").value.trim(); markDirty(); };
+$("recap").oninput = () => { cfg.recap_time = $("recap").value; renderBoard(); markDirty(); };
+for (const [id, key] of [["maxLate", "max_late_minutes"], ["great", "great_percent"], ["ok", "ok_percent"]]) {
+  $(id).oninput = () => { cfg[key] = $(id).value === "" ? NaN : Number($(id).value); markDirty(); };
+}
+$("pers").addEventListener("input", (e) => {
+  const k = e.target.dataset.p; if (!k) return;
+  cfg.personality[k] = e.target.value.split("\n").map((l) => l.trim()).filter(Boolean);
+  e.target.parentElement.querySelector(".count").textContent = `(${cfg.personality[k].length})`;
+  markDirty();
+});
+
+window.addEventListener("beforeunload", (e) => { if (cfg && toToml(cfg) !== loadedText) e.preventDefault(); });
+
+// ---------- save ----------
+$("saveBtn").onclick = async () => {
+  const errs = validate(cfg);
+  const box = $("saveMsg");
+  if (errs.length) { box.innerHTML = `<div class="notice err">Fix these first:\n${esc(errs.join("\n"))}</div>`; box.scrollIntoView({ behavior: "smooth" }); return; }
+  const text = toToml(cfg);
+  if (DEMO) { $("demoOut").textContent = text; $("demoDialog").showModal(); return; }
+  $("saveBtn").disabled = true; $("saveBtn").textContent = "Saving…";
+  try {
+    const res = await gh("contents/config.toml", { method: "PUT",
+      body: JSON.stringify({ message: "Update settings from dashboard", content: b64encode(text), sha }) });
+    sha = res.content.sha; loadedText = text;
+    box.innerHTML = `<div class="notice ok">Saved. The bot uses the new settings on its next run (within ~30 min).</div>`;
+  } catch (err) {
+    box.innerHTML = `<div class="notice err">${esc(err.message)}</div>`;
+  }
+  $("saveBtn").textContent = "Save"; markDirty();
+  box.scrollIntoView({ behavior: "smooth" });
+};
+
+// ---------- connect ----------
+$("repo").value = store.get("gc_repo");
+$("token").value = store.get("gc_token");
+$("connectBtn").onclick = async () => {
+  const repo = $("repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+  const token = $("token").value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) {
+    $("connectMsg").innerHTML = `<div class="notice err">Enter the repo as owner/name and paste your token.</div>`; return;
+  }
+  store.set("gc_repo", repo); store.set("gc_token", token);
+  $("connectMsg").innerHTML = `<div class="notice">Connecting…</div>`;
+  try { await load(); $("connectMsg").innerHTML = ""; }
+  catch (err) { $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; }
+};
+$("forgetBtn").onclick = () => { store.del("gc_token"); $("token").value = ""; $("connectMsg").innerHTML = `<div class="notice ok">Token removed from this browser.</div>`; };
+
+if (DEMO) { document.title = "Grind Coach (demo)"; load().catch((e) => alert(e.message)); }
+else if (store.get("gc_repo") && store.get("gc_token")) { load().catch((err) => { $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; }); }
+</script>
+</body>
+</html>
