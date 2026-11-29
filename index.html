@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Grind Coach">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 <title>Grind Coach</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <style>
 :root {
   --bg: #f6f5f2; --panel: #ffffff; --panel-2: #f0eee9; --text: #1b1a17; --muted: #6b675f;
@@ -220,6 +221,8 @@ nav.bottom { display: none; }
 dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); max-width: min(760px, 92vw); width: 100%; }
 dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); padding: 10px; border-radius: 8px; font-size: 12.5px; }
 .connect { max-width: 560px; margin: 24px auto; }
+.qrimg { background: #fff; padding: 10px; border-radius: 12px; width: 240px; max-width: 100%; margin-top: 12px; }
+.qrimg svg { display: block; width: 100%; height: auto; }
 .connect .big { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
 </style>
 </head>
@@ -245,18 +248,21 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   <section class="card connect" id="connectView">
     <div class="big">Connect your coach</div>
     <p class="hint" style="margin-top:0">One-time setup on each device. Your token stays in this browser and is only sent to api.github.com.</p>
+    <form id="connectForm" method="post" action="#" autocomplete="on">
     <div class="grid" style="margin-top:12px">
       <div>
         <label for="repo">Bot repository</label>
-        <input id="repo" placeholder="yourname/grind-coach" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <input id="repo" name="username" autocomplete="username" placeholder="yourname/grind-coach" spellcheck="false" autocapitalize="off">
       </div>
       <div>
         <label for="token">Fine-grained GitHub token</label>
-        <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+        <input id="token" name="password" type="password" autocomplete="current-password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off">
         <div class="hint">Access: only your bot repo. Permissions: <b>Contents: Read and write</b> (add <b>Actions: Read</b> to see when the bot last checked in).</div>
       </div>
     </div>
-    <div class="row" style="margin-top:12px"><button id="connectBtn" class="primary">Connect</button></div>
+    <div class="row" style="margin-top:12px"><button id="connectBtn" type="submit" class="primary">Connect</button></div>
+    </form>
+    <div class="notice" style="margin-top:14px">💡 When your browser asks to <b>save the password</b>, say yes. Next time, on any of your devices, tap the token box and pick it with Face ID. Already connected on your laptop? Use <b>Settings → Connect your phone</b> to scan a QR code instead.</div>
     <div id="connectMsg"></div>
   </section>
 
@@ -336,6 +342,15 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
         <div><label for="great">"Great week" at ≥ %</label><input id="great" type="number" min="0" max="100"></div>
         <div><label for="ok">"OK week" at ≥ %</label><input id="ok" type="number" min="0" max="100"><div class="hint">Below this counts as a rough week.</div></div>
         <div><label for="maxLate">Max lateness (minutes)</label><input id="maxLate" type="number" min="5" max="720"><div class="hint">Anything due longer ago than this isn't sent.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Connect your phone</h2>
+      <p class="hint" style="margin-top:0">On your laptop, tap <b>Show QR code</b>, then point your phone's camera at it and tap the link. Your phone connects with no typing.</p>
+      <div class="row"><button id="qrBtn">Show QR code</button></div>
+      <div id="qrBox" class="hidden">
+        <div id="qrImg" class="qrimg"></div>
+        <div class="hint">⚠️ This code contains your token. Don't screenshot or share it. It hides itself in <b id="qrCount">60</b>s.</div>
       </div>
     </div>
     <div class="card">
@@ -699,6 +714,7 @@ function route() {
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("hidden", s.dataset.view !== view));
   document.querySelectorAll("[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === view));
   $("saveMsg").innerHTML = "";
+  if (view !== "settings") hideQr();
   renderAll();
   window.scrollTo(0, 0);
 }
@@ -1022,9 +1038,45 @@ $("saveBtn").onclick = async () => {
 };
 
 // ---------- connect ----------
-$("repo").value = store.get("gc_repo");
+const DEFAULT_REPO = "Dpayne08/grind-coach";
+$("repo").value = store.get("gc_repo") || DEFAULT_REPO;
 $("token").value = store.get("gc_token");
-$("connectBtn").onclick = async () => {
+
+// One-tap connect links (from the QR code): #connect=<base64url of {r: repo, t: token}>.
+// The part after # never leaves your phone, and we wipe it from the address bar right away.
+function readConnectLink() {
+  const m = location.hash.match(/^#connect=([A-Za-z0-9_-]+)$/);
+  if (!m) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  try {
+    const j = JSON.parse(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (j.r && j.t) { store.set("gc_repo", j.r); store.set("gc_token", j.t); return true; }
+  } catch {}
+  return false;
+}
+function makeConnectLink() {
+  const b = btoa(JSON.stringify({ r: store.get("gc_repo"), t: store.get("gc_token") }))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return location.origin + location.pathname + "#connect=" + b;
+}
+let qrTimer = null;
+function hideQr() {
+  clearInterval(qrTimer); $("qrImg").innerHTML = ""; $("qrBox").classList.add("hidden"); $("qrBtn").textContent = "Show QR code";
+}
+$("qrBtn").onclick = () => {
+  if (!$("qrBox").classList.contains("hidden")) return hideQr();
+  if (DEMO) return flash("The QR code works once you're connected for real (not in demo mode).", true);
+  if (typeof qrcode !== "function") return flash("Couldn't load the QR maker. Check your connection and try again.", true);
+  const qr = qrcode(0, "M"); qr.addData(makeConnectLink()); qr.make();
+  $("qrImg").innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+  $("qrBox").classList.remove("hidden"); $("qrBtn").textContent = "Hide QR code";
+  let left = 60; $("qrCount").textContent = left;
+  clearInterval(qrTimer);
+  qrTimer = setInterval(() => { left -= 1; $("qrCount").textContent = left; if (left <= 0) hideQr(); }, 1000);
+};
+
+$("connectForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
   const repo = $("repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
   const token = $("token").value.trim();
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) {
@@ -1032,9 +1084,14 @@ $("connectBtn").onclick = async () => {
   }
   store.set("gc_repo", repo); store.set("gc_token", token);
   $("connectMsg").innerHTML = `<div class="notice">Connecting…</div>`;
-  try { await connectAndLoad(); $("connectMsg").innerHTML = ""; }
-  catch (err) { $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; }
-};
+  try {
+    await connectAndLoad(); $("connectMsg").innerHTML = "";
+    // Chrome/Edge: offer to save it in the password manager (Safari offers on its own after the form submits)
+    if ("PasswordCredential" in window) {
+      try { await navigator.credentials.store(new PasswordCredential({ id: repo, password: token, name: "Grind Coach" })); } catch {}
+    }
+  } catch (err) { $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; }
+});
 $("forgetBtn").onclick = () => {
   if (!confirm("Remove the token from this device? You'll need to paste it again to reconnect.")) return;
   store.del("gc_token"); location.hash = ""; location.reload();
@@ -1046,10 +1103,17 @@ setInterval(() => { if (cfg && view === "today") renderToday(); renderPill(); },
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 5 * 60000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
 
+const fromLink = !DEMO && readConnectLink();
 if (DEMO) { document.title = "Grind Coach (demo)"; $("connectView").classList.add("hidden"); connectAndLoad().catch((e) => alert(e.message)); }
 else if (store.get("gc_repo") && store.get("gc_token")) {
   $("connectView").classList.add("hidden");
-  connectAndLoad().catch((err) => { $("connectView").classList.remove("hidden"); $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; });
+  connectAndLoad()
+    .then(() => { if (fromLink) flash("Connected ✓ This device stays connected from now on."); })
+    .catch((err) => {
+      $("connectView").classList.remove("hidden");
+      $("repo").value = store.get("gc_repo"); $("token").value = store.get("gc_token");
+      $("connectMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`;
+    });
 }
 </script>
 </body>
