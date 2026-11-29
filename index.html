@@ -230,6 +230,10 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
 .sheet-head .big { font-size: 22px; font-weight: 800; }
 .sheet-head .when { color: var(--muted); font-weight: 600; }
 .sheet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.undo-btn { width: 100%; margin-top: 8px; background: transparent; }
+.toast.act { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; top: auto; bottom: 24px; }
+.toast.act button { background: transparent; border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); color: var(--bg); padding: 4px 12px; }
+@media (max-width: 720px) { .toast.act { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 .big-btn { padding: 14px; font-size: 16px; display: inline-flex; justify-content: center; align-items: center; gap: 6px; border-radius: 12px; }
 @media (max-width: 720px) { dialog.sheet { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
@@ -619,6 +623,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
     <button class="primary big-btn" id="sheetDone" data-sheet="done"><i class="ti ti-check"></i> Done</button>
     <button class="big-btn" id="sheetSkip" data-sheet="skip"><i class="ti ti-x"></i> Skip</button>
   </div>
+  <button class="big-btn undo-btn hidden" id="sheetUndo" data-sheet="undo"><i class="ti ti-arrow-back-up"></i> Undo · mark as not done</button>
   <button class="ghost" data-sheet="cancel" style="width:100%;margin-top:6px">Cancel</button>
   <div class="hint" style="text-align:center;margin-top:6px">Your coach logs it on its next check-in (within ~30 min) and stops the re-pings.</div>
 </dialog>
@@ -772,8 +777,9 @@ function pendingMark(ds, key) {
 }
 function statusFor(ds, r, now) {
   const pm = pendingMark(ds, slug(r.name));
-  if (pm) return { s: pm.action, syncing: true };
-  const e = entry(ds, slug(r.name));
+  if (pm && pm.action !== "undo") return { s: pm.action, syncing: true };
+  let e = entry(ds, slug(r.name));
+  if (pm && pm.action === "undo" && e) e = e.sent_at ? { ...e, status: "pending", nags: e.nags || 0 } : null;
   if (e) {
     if (["done", "skip", "stale"].includes(e.status)) return { s: e.status };
     if (!e.sent_at) return { s: "waiting", nags: 0, max: r.max_nags };
@@ -1265,44 +1271,65 @@ function renderDaySummary(ds, now) {
 
 // ---------- checking things off ----------
 const canMark = (ds, now) => ds <= now.date && ds >= addDays(now.date, -1);
-async function markGoal(ds, key, action) {
-  const r = cfg.reminders.find((x) => slug(x.name) === key);
-  const entryNew = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), date: ds, key, action, at: new Date().toISOString() };
-  inbox = [...inbox, entryNew];                     // show it right away
-  renderAll();
-  toast(`${r ? r.name : key}: ${action === "done" ? "done" : "skipped"}`);
-  if (DEMO) return;
+async function saveInbox(mutate, label) {
+  if (DEMO) return true;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       let cur = [], fsha;
       try { const f = await gh("contents/inbox.json"); fsha = f.sha; cur = JSON.parse(b64decode(f.content)); }
       catch (e) { if (e.status !== 404) throw e; }
       const cutoff = addDays(nowP().date, -7);
-      cur = (Array.isArray(cur) ? cur : []).filter((x) => x.date >= cutoff && x.id !== entryNew.id);
-      cur.push(entryNew);
+      cur = mutate((Array.isArray(cur) ? cur : []).filter((x) => x.date >= cutoff));
       await gh("contents/inbox.json", { method: "PUT", body: JSON.stringify({
-        message: `Check off: ${key} ${action} (${ds})`, content: b64encode(JSON.stringify(cur, null, 1) + "\n"), ...(fsha ? { sha: fsha } : {}) }) });
+        message: label, content: b64encode(JSON.stringify(cur, null, 1) + "\n"), ...(fsha ? { sha: fsha } : {}) }) });
       inbox = cur;
-      return;
+      return true;
     } catch (e) {
       if (attempt < 2 && [409, 422].includes(e.status)) continue;   // someone saved at the same time; try again
-      inbox = inbox.filter((x) => x.id !== entryNew.id); renderAll();
-      flash(`Couldn't save that check-off: ${e.message}`, true);
-      return;
+      flash(`Couldn't save that: ${e.message}`, true);
+      return false;
     }
   }
 }
-function toast(text) {
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 1600);
+async function markGoal(ds, key, action) {
+  const r = cfg.reminders.find((x) => slug(x.name) === key);
+  const name = r ? r.name : key;
+  const seen = state?.inbox_seen || {};
+  if (action === "undo") {
+    // Not picked up by the bot yet? Just cancel it. Otherwise ask the bot to reopen it.
+    const mine = inbox.filter((x) => x.date === ds && x.key === key && !seen[x.id] && x.action !== "undo");
+    const before = inbox;
+    if (mine.length) {
+      const ids = new Set(mine.map((x) => x.id));
+      inbox = inbox.filter((x) => !ids.has(x.id)); renderAll(); toast(`${name}: unmarked`);
+      if (!(await saveInbox((cur) => cur.filter((x) => !ids.has(x.id)), `Undo check-off: ${key} (${ds})`))) { inbox = before; renderAll(); }
+      return;
+    }
+  }
+  const entryNew = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), date: ds, key, action, at: new Date().toISOString() };
+  inbox = [...inbox, entryNew];                     // show it right away
+  renderAll();
+  if (action === "undo") toast(`${name}: unmarked`);
+  else toast(`${name}: ${action === "done" ? "done" : "skipped"}`, () => markGoal(ds, key, "undo"));
+  const ok = await saveInbox((cur) => [...cur.filter((x) => x.id !== entryNew.id), entryNew],
+    action === "undo" ? `Undo check-off: ${key} (${ds})` : `Check off: ${key} ${action} (${ds})`);
+  if (!ok) { inbox = inbox.filter((x) => x.id !== entryNew.id); renderAll(); }
+}
+function toast(text, undo) {
+  document.querySelectorAll(".toast.act").forEach((t) => t.remove());
+  const t = document.createElement("div"); t.className = "toast" + (undo ? " act" : "");
+  t.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">Undo</button>` : ""}`;
+  if (undo) t.querySelector("button").onclick = () => { t.remove(); undo(); };
+  document.body.appendChild(t); setTimeout(() => t.remove(), undo ? 6000 : 1600);
 }
 function openSheet(ds, key) {
   const r = cfg.reminders.find((x) => slug(x.name) === key); if (!r) return;
   const now = nowP(), st = statusFor(ds, r, now);
   $("sheetHead").innerHTML = `${gb(r.name, "lg")}<div><div class="big">${esc(r.name)}</div>
     <div class="when">${ds === now.date ? "Today" : esc(prettyDay(ds, { weekday: "long" }))} · ${fmt12(r.time)}${st.s === "done" ? " · done" : st.s === "skip" ? " · skipped" : ""}</div></div>`;
-  $("sheetDone").dataset.date = $("sheetSkip").dataset.date = ds;
-  $("sheetDone").dataset.key = $("sheetSkip").dataset.key = key;
+  $("sheetDone").dataset.date = $("sheetSkip").dataset.date = $("sheetUndo").dataset.date = ds;
+  $("sheetDone").dataset.key = $("sheetSkip").dataset.key = $("sheetUndo").dataset.key = key;
+  $("sheetUndo").classList.toggle("hidden", !["done", "skip"].includes(st.s));
   $("markSheet").showModal();
 }
 $("markSheet").addEventListener("click", (e) => {
