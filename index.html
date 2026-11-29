@@ -233,6 +233,90 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
 .big-btn { padding: 14px; font-size: 16px; display: inline-flex; justify-content: center; align-items: center; gap: 6px; border-radius: 12px; }
 @media (max-width: 720px) { dialog.sheet { margin: auto auto 0; width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } }
 
+/* rings */
+.rings { display: flex; gap: 18px; align-items: center; }
+.rings svg { flex: none; }
+.rings .rl { display: grid; gap: 10px; flex: 1; min-width: 0; }
+.rings .ri { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+.rings .ri i { width: 12px; height: 12px; border-radius: 50%; }
+.rings .ri b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.rings .ri span small { display: block; color: var(--muted); font-size: 12px; }
+.verdict-line { margin-top: 12px; font-weight: 700; font-size: 14px; }
+.verdict-line.great { color: var(--good); } .verdict-line.ok { color: var(--warn); } .verdict-line.bad { color: var(--bad); }
+
+/* stats: card header with arrows, habit grid, month calendar */
+.cardhead { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.cardhead h2 { margin: 0; }
+.cardhead .sub { flex: 1; font-size: 13px; color: var(--muted); }
+.cardhead .iconbtn { width: 30px; height: 30px; }
+.hg { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(7, minmax(26px, 1fr)) 38px; align-items: center; row-gap: 6px; column-gap: 2px; }
+.hg .skm { display: none; }
+@media (max-width: 720px) {
+  .hg { grid-template-columns: repeat(7, 1fr); row-gap: 4px; }
+  .hg > .corner, .hg > .skh, .hg > .sk { display: none; }
+  .hg .gn { grid-column: 1 / -1; margin-top: 8px; }
+  .hg .skm { display: inline; margin-left: auto; font-style: normal; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .hg .skm .ti { color: var(--warn); }
+  .hc { width: 30px; height: 30px; }
+}
+.hg .hd { font-size: 11px; color: var(--muted); font-weight: 700; text-align: center; text-transform: uppercase; line-height: 1.2; }
+.hg .hd b { display: block; font-size: 13px; color: var(--text); }
+.hg .hd.today b { color: var(--accent); }
+.hg .gn { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; min-width: 0; }
+.hg .gn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hg .sk { text-align: right; font-weight: 700; font-size: 13px; color: var(--muted); }
+.hg .sk .ti { color: var(--warn); }
+.hc { --gc: var(--g-other); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto; padding: 0; font-size: 14px; border: 2px solid transparent; background: transparent; color: transparent; }
+.hc.done { background: var(--gc); color: var(--block-ink); }
+:root[data-scheme="clean"] .hc.done, :root[data-scheme="midnight"] .hc.done, :root[data-scheme="sand"] .hc.done, :root[data-scheme="ascend"] .hc.done { color: var(--panel); }
+.hc.bad { background: var(--bad-soft); color: var(--bad); }
+.hc.wait { border-color: var(--warn); }
+.hc.up { border-color: var(--line); }
+.hc.stale { background: var(--line); }
+.hc.off::after { content: ""; width: 6px; height: 2px; border-radius: 1px; background: var(--line); }
+button.hc { cursor: pointer; }
+button.hc.up:hover, button.hc.wait:hover { color: color-mix(in srgb, var(--gc) 60%, transparent); }
+.legend .lg { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; }
+.lg.done { background: var(--text); } .lg.bad { background: var(--bad-soft); border: 1px solid var(--bad); } .lg.wait { border: 2px solid var(--warn); } .lg.up { border: 2px solid var(--line); }
+.goalchips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.goalchips button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 13px; background: transparent; }
+.goalchips button.on { border-color: var(--gc); background: color-mix(in srgb, var(--gc) 14%, var(--panel)); }
+.mc { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 420px; }
+.mc .h { font-size: 11px; color: var(--muted); font-weight: 700; text-align: center; padding-bottom: 2px; }
+.mc .d { aspect-ratio: 1; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+.mc .d.done { background: var(--gc); color: var(--block-ink); }
+:root[data-scheme="clean"] .mc .d.done, :root[data-scheme="midnight"] .mc .d.done, :root[data-scheme="sand"] .mc .d.done, :root[data-scheme="ascend"] .mc .d.done { color: var(--panel); }
+.mc .d.bad { background: var(--bad-soft); color: var(--bad); }
+.mc .d.wait { box-shadow: inset 0 0 0 2px var(--warn); color: var(--text); }
+.mc .d.up { background: var(--panel-2); color: var(--text); }
+.mc .d.stale { background: var(--panel-2); }
+.mc .d.off { opacity: .35; font-weight: 400; }
+.mc .d.today { outline: 2px solid var(--text); outline-offset: 1px; }
+
+/* week calendar grid (Schedule → Week) */
+.wg { display: grid; grid-template-columns: 34px repeat(7, 1fr); gap: 0 4px; margin-bottom: 16px; }
+.wg .wh { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); padding-bottom: 6px; }
+.wg .wh.today { color: var(--accent); }
+.wg .axis, .wg .col7 { position: relative; }
+.wg .axis span { position: absolute; right: 2px; font-size: 10.5px; color: var(--muted); transform: translateY(-50%); }
+.wg .col7 { background: var(--panel-2); border-radius: 8px; }
+.wg .col7.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.wg .wb { --gc: var(--g-other); position: absolute; left: 3px; right: 3px; border-radius: 5px; background: var(--gc); display: grid; place-items: center; color: var(--block-ink); font-size: 12px; cursor: pointer; border: none; padding: 0; overflow: hidden; }
+:root[data-scheme="clean"] .wg .wb, :root[data-scheme="midnight"] .wg .wb, :root[data-scheme="sand"] .wg .wb, :root[data-scheme="ascend"] .wg .wb { color: var(--panel); }
+.wg .wl { position: absolute; left: 0; right: 0; border-top: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); }
+
+/* perfect-day celebration */
+.confetti { position: fixed; inset: 0; z-index: 60; pointer-events: auto; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 35%, transparent); animation: fadeout .4s ease 2.8s forwards; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); } }
+@keyframes fadeout { to { opacity: 0; } }
+.confetti .cbox { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px 28px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); animation: pop .5s cubic-bezier(.2,1.4,.4,1); }
+.confetti .cbox .gb { margin: 0 auto 10px; }
+.confetti .cbox b { display: block; font-size: 24px; }
+.confetti .cbox span { color: var(--muted); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .confetti i { display: none; } .confetti .cbox { animation: none; } }
+
 /* ---------- STATS ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .kpi { background: var(--panel-2); border-radius: 10px; padding: 12px; }
@@ -412,11 +496,11 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
         </div>
       </div>
       <div class="stack">
+        <div class="card" id="weekcard"></div>
         <div class="card">
           <h2>Streaks</h2>
           <div class="streaks" id="streaks"></div>
         </div>
-        <div class="card weekcard" id="weekcard"></div>
       </div>
     </div>
   </section>
@@ -425,15 +509,19 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   <section class="view hidden" data-view="stats">
     <div class="card"><h2>Overview</h2><div class="kpis" id="kpis"></div></div>
     <div class="card">
-      <h2>Every goal <span class="sub">· last 4 weeks, oldest on the left</span></h2>
-      <div style="overflow-x:auto"><table class="goals" id="goalsTable"></table></div>
-      <div class="legend">
-        <span><i style="background:var(--good)"></i>done</span>
-        <span><i style="background:var(--bad)"></i>skipped / no answer</span>
-        <span><i style="background:var(--warn)"></i>waiting</span>
-        <span><i style="background:var(--muted);opacity:.4"></i>bot was late</span>
-        <span><i style="border:1px dashed var(--line)"></i>not scheduled</span>
-      </div>
+      <div class="cardhead"><h2>Week by goal</h2><span class="sub" id="hgLabel"></span>
+        <button class="iconbtn" data-hg="-7" aria-label="Previous week"><i class="ti ti-chevron-left"></i></button>
+        <button class="iconbtn" data-hg="7" aria-label="Next week"><i class="ti ti-chevron-right"></i></button></div>
+      <div id="habitGrid"></div>
+      <div class="legend"><span><i class="lg done"></i>done</span><span><i class="lg bad"></i>skipped or no answer</span><span><i class="lg wait"></i>waiting</span><span><i class="lg up"></i>coming up</span><span>Tap today's or yesterday's circles to check off</span></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>Month</h2><span class="sub" id="mcLabel"></span>
+        <button class="iconbtn" data-mc="-1" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button>
+        <button class="iconbtn" data-mc="1" aria-label="Next month"><i class="ti ti-chevron-right"></i></button></div>
+      <div class="goalchips" id="monthGoals"></div>
+      <div id="monthCal"></div>
+      <div class="hint" id="mcSum" style="margin-top:10px"></div>
     </div>
   </section>
 
@@ -442,6 +530,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
     <div class="card">
       <div class="sched-days" id="board"></div>
       <div class="sched-sum" id="schedSum"></div>
+      <div id="weekGrid"></div>
       <div class="sched-list" id="reminders"></div>
       <button id="addRem" class="add-btn"><i class="ti ti-plus"></i> Add reminder</button>
     </div>
@@ -1013,27 +1102,56 @@ function renderToday() {
       <div class="v"><i class="ti ti-flame"></i> ${g.streak}<small> best ${g.best}</small></div>${flag}</div>`;
   }).join("");
 
-  // week
+  // rings: today, last 7 days, streaks alive
   const days7 = Array.from({ length: 7 }, (_, i) => addDays(now.date, i - 6));
-  const perDay = days7.map((ds) => {
-    let d = 0, t = 0;
-    for (const r of scheduledOn(ds)) {
-      const s = statusFor(ds, r, now).s;
-      if (["done", "skip", "missed"].includes(s)) { t++; if (s === "done") d++; }
-    }
-    return { ds, d, t };
-  });
-  const wd = perDay.reduce((a, x) => a + x.d, 0), wt = perDay.reduce((a, x) => a + x.t, 0);
+  let wd = 0, wt = 0;
+  for (const d of days7) { const x = dayResult(d, now); wd += x.d; wt += x.t; }
   const pct = wt ? Math.round((100 * wd) / wt) : null;
   const vcls = pct == null ? "" : pct >= cfg.great_percent ? "great" : pct >= cfg.ok_percent ? "ok" : "bad";
-  const vtxt = { great: "Great week", ok: "OK week, push harder", bad: "Rough week, reset" }[vcls] || "No results yet";
-  $("weekcard").innerHTML = `<h2>Last 7 days</h2>
-    <div class="score"><span class="pct">${pct == null ? "–" : pct + "%"}</span><span class="verdict ${vcls}">${vtxt}</span></div>
-    <div class="hint">${wd} of ${wt} done</div>
-    <div class="bars">${perDay.map((x) => `<div class="bar${x.ds === now.date ? " today" : ""}" title="${x.d}/${x.t} on ${prettyDay(x.ds, { weekday: "short", month: "short", day: "numeric" })}">
-      <div class="track"><div class="fill" style="height:${x.t ? Math.max(4, (100 * x.d) / x.t) : 0}%;${x.t && x.d === x.t ? "background:var(--good)" : ""}"></div></div>
-      <span class="f">${x.t ? `${x.d}/${x.t}` : "·"}</span>
-      <span class="d">${prettyDay(x.ds, { weekday: "narrow" })}</span></div>`).join("")}</div>`;
+  const vtxt = { great: "Great week. Keep the standard.", ok: "OK week. Push harder.", bad: "Rough week. Reset and attack." }[vcls] || "No results yet";
+  const alive = goals.filter((g) => g.streak > 0 || todayStatus[g.key] === "done").length;
+  const R = [
+    { label: "Today", sub: "goals done", v: `${done}/${list.length}`, p: list.length ? done / list.length : 0, c: "var(--accent)" },
+    { label: "Last 7 days", sub: `${wd} of ${wt} done`, v: pct == null ? "–" : `${pct}%`, p: pct == null ? 0 : pct / 100, c: "var(--good)" },
+    { label: "Streaks alive", sub: "goals on a run", v: `${alive}/${goals.length}`, p: goals.length ? alive / goals.length : 0, c: "var(--warn)" },
+  ];
+  $("weekcard").innerHTML = `<h2>Progress</h2><div class="rings">${ringsSvg(R)}<div class="rl">${R.map((x) =>
+    `<div class="ri"><i style="background:${x.c}"></i><span>${x.label}<small>${x.sub}</small></span><b>${x.v}</b></div>`).join("")}</div></div>
+    <div class="verdict-line ${vcls}">${vtxt}</div>`;
+  if (ds === now.date) maybeCelebrate(list, now);
+}
+
+function ringsSvg(R) {
+  const size = 132, sw = 12, gap = 3;
+  let out = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Progress rings">`;
+  R.forEach((x, i) => {
+    const r = size / 2 - sw / 2 - i * (sw + gap), c = 2 * Math.PI * r, len = Math.max(0, Math.min(1, x.p)) * c;
+    out += `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${x.c}" stroke-opacity=".18" stroke-width="${sw}"/>`;
+    if (len > 0) out += `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${x.c}" stroke-width="${sw}" stroke-linecap="round"
+      stroke-dasharray="${len.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`;
+  });
+  return out + "</svg>";
+}
+
+// ---------- perfect-day celebration ----------
+function maybeCelebrate(list, now) {
+  if (!list.length || !list.every((x) => x.st.s === "done")) return;
+  if (store.get("gc_celebrated") === now.date) return;
+  store.set("gc_celebrated", now.date);
+  celebrate(list.length);
+}
+function celebrate(n) {
+  const cs = getComputedStyle(document.documentElement);
+  const colors = ["wake", "gym", "meal", "class", "work", "bed"].map((k) => cs.getPropertyValue(`--g-${k}`).trim());
+  const box = document.createElement("div");
+  box.className = "confetti";
+  box.innerHTML = Array.from({ length: 90 }, () => {
+    const left = Math.random() * 100, dur = 1.6 + Math.random() * 1.4, delay = Math.random() * 0.5;
+    return `<i style="left:${left}%;background:${colors[Math.floor(Math.random() * colors.length)]};--dx:${(Math.random() * 160 - 80).toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-duration:${dur.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s"></i>`;
+  }).join("") + `<div class="cbox">${iconBlock("trophy", "var(--good)", "lg")}<b>${n} for ${n}. Perfect day.</b><span>Every goal checked off. That's the standard.</span></div>`;
+  box.addEventListener("click", () => box.remove());
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 3300);
 }
 
 // ---------- day picker strip ----------
@@ -1204,43 +1322,79 @@ document.addEventListener("click", (e) => {
 });
 
 // ---------- STATS ----------
+let hgOff = 0, mcOff = 0, mcGoal = null;
+function goalsList() {
+  return state.summary?.goals?.length ? state.summary.goals
+    : Object.values(Object.fromEntries(cfg.reminders.map((r) => [slug(r.name), { key: slug(r.name), name: r.name, streak: 0, best: 0, done: 0, total: 0, rate: null }])));
+}
+function goalStatus(ds, key, now) {        // status of one goal on one day, with a CSS class
+  const r = scheduledOn(ds).find((x) => slug(x.name) === key);
+  if (!r) return { s: "off", c: "off" };
+  const st = statusFor(ds, r, now);
+  const c = { done: "done", skip: "bad", missed: "bad", waiting: "wait", due: "wait", upcoming: "up", stale: "stale", off: "off" }[st.s] || "off";
+  return { s: st.s, c };
+}
 function renderStats() {
   const now = nowP();
-  const goals = state.summary?.goals || [];
-  const days28 = Array.from({ length: 28 }, (_, i) => addDays(now.date, i - 27));
+  const goals = goalsList();
   const wk = state.summary?.week;
   const bestNow = goals.reduce((m, g) => (g.streak > (m?.streak ?? -1) ? g : m), null);
   const bestEver = goals.reduce((m, g) => (g.best > (m?.best ?? -1) ? g : m), null);
-  let d30 = 0, t30 = 0;
-  const cells = {};
-  for (const g of goals) {
-    cells[g.key] = days28.map((ds) => {
-      const r = scheduledOn(ds).find((x) => slug(x.name) === g.key);
-      if (!r) return entry(ds, g.key) ? (entry(ds, g.key).status === "done" ? "done" : "off") : "off";
-      const s = statusFor(ds, r, now).s;
-      if (["done", "skip", "missed"].includes(s)) { t30++; if (s === "done") d30++; }
-      return s === "upcoming" ? "off" : s;
-    });
-  }
-  const totalDone = goals.reduce((a, g) => a + g.done, 0), totalAll = goals.reduce((a, g) => a + g.total, 0);
+  let d28 = 0, t28 = 0;
+  for (let i = 0; i < 28; i++) { const x = dayResult(addDays(now.date, -i), now); d28 += x.d; t28 += x.t; }
+  const totalDone = goals.reduce((a, g) => a + (g.done || 0), 0), totalAll = goals.reduce((a, g) => a + (g.total || 0), 0);
   $("kpis").innerHTML = [
     [wk?.percent != null ? wk.percent + "%" : "–", "last 7 days"],
-    [t30 ? Math.round((100 * d30) / t30) + "%" : "–", "last 4 weeks"],
+    [t28 ? Math.round((100 * d28) / t28) + "%" : "–", "last 4 weeks"],
     [bestNow ? `<i class="ti ti-flame"></i> ${bestNow.streak}` : "–", bestNow ? `best current streak · ${esc(bestNow.name)}` : "best current streak"],
     [bestEver ? `<i class="ti ti-trophy"></i> ${bestEver.best}` : "–", bestEver ? `longest streak ever · ${esc(bestEver.name)}` : "longest streak ever"],
     [`${totalDone}`, `goals completed (of ${totalAll})`],
   ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
-  if (!goals.length) { $("goalsTable").innerHTML = `<tr><td class="hint">No results yet. They show up after the bot's first reminders.</td></tr>`; return; }
-  $("goalsTable").innerHTML = `<tr><th>Goal</th><th>Streak</th><th class="hide-sm">Best</th><th>Done</th><th style="text-align:left">History</th></tr>` +
-    goals.map((g) => {
-      const c = cells[g.key];
-      const shown = window.matchMedia("(max-width: 720px)").matches ? c.slice(-14) : c;
-      return `<tr><td class="gname">${gb(g.name, "sm")} ${esc(g.name)}</td>
-        <td class="num"><i class="ti ti-flame"></i> ${g.streak}</td><td class="num hide-sm">${g.best}</td>
-        <td class="num">${g.rate == null ? "–" : g.rate + "%"}</td>
-        <td><div class="heat">${shown.map((s, i) => `<i class="${s}" title="${days28[c.length - shown.length + i]}: ${s}"></i>`).join("")}</div></td></tr>`;
-    }).join("");
+
+  // habit grid: goals down the side, this week's days across the top
+  const anchor = addDays(now.date, hgOff);
+  const mon = addDays(anchor, -((new Date(anchor + "T12:00:00Z").getUTCDay() + 6) % 7));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+  $("hgLabel").textContent = days.includes(now.date) ? "this week" : `${prettyDay(days[0], { month: "short", day: "numeric" })} – ${prettyDay(days[6], { month: "short", day: "numeric" })}`;
+  let h = `<div class="hg"><span class="corner"></span>${days.map((ds) => `<span class="hd${ds === now.date ? " today" : ""}">${prettyDay(ds, { weekday: "short" }).slice(0, 2)}<b>${Number(ds.slice(8))}</b></span>`).join("")}<span class="hd skh" title="Current streak"><i class="ti ti-flame" style="font-size:14px"></i></span>`;
+  for (const g of goals) {
+    h += `<span class="gn">${gb(g.name, "sm")}<span>${esc(g.name)}</span><em class="skm"><i class="ti ti-flame"></i> ${g.streak}</em></span>`;
+    for (const ds of days) {
+      const st = goalStatus(ds, g.key, now);
+      const icon = st.c === "done" ? "check" : st.c === "bad" ? "x" : "check";
+      const can = canMark(ds, now) && st.c !== "off";
+      h += can ? `<button class="hc ${st.c}" style="--gc:${gcolor(g.name)}" data-check data-state="${st.s}" data-date="${ds}" data-key="${g.key}" aria-label="${esc(g.name)} ${ds}: ${st.s}"><i class="ti ti-${icon}"></i></button>`
+        : `<span class="hc ${st.c}" style="--gc:${gcolor(g.name)}" title="${esc(g.name)} · ${ds}: ${st.s}"><i class="ti ti-${icon}"></i></span>`;
+    }
+    h += `<span class="sk"><i class="ti ti-flame"></i> ${g.streak}</span>`;
+  }
+  $("habitGrid").innerHTML = h + "</div>";
+
+  // month calendar for one goal
+  if (!mcGoal || !goals.find((g) => g.key === mcGoal)) mcGoal = goals[0]?.key;
+  const goal = goals.find((g) => g.key === mcGoal);
+  $("monthGoals").innerHTML = goals.map((g) => `<button class="${g.key === mcGoal ? "on" : ""}" data-mg="${g.key}" style="--gc:${gcolor(g.name)}">${gb(g.name, "sm")}${esc(g.name)}</button>`).join("");
+  const base = new Date(now.date.slice(0, 7) + "-01T12:00:00Z");
+  base.setUTCMonth(base.getUTCMonth() + mcOff);
+  const first = base.toISOString().slice(0, 10), ym = first.slice(0, 7);
+  $("mcLabel").textContent = base.toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+  const lead = (base.getUTCDay() + 6) % 7;
+  let m = `<div class="mc">${["M", "T", "W", "T", "F", "S", "S"].map((x) => `<span class="h">${x}</span>`).join("")}${"<span></span>".repeat(lead)}`;
+  let md = 0, mt = 0, run = 0, bestRun = 0;
+  for (let ds = first; ds.slice(0, 7) === ym; ds = addDays(ds, 1)) {
+    const st = goal ? goalStatus(ds, goal.key, now) : { c: "off", s: "off" };
+    if (["done", "bad"].includes(st.c)) { mt++; if (st.c === "done") { md++; run++; bestRun = Math.max(bestRun, run); } else run = 0; }
+    m += `<span class="d ${st.c}${ds === now.date ? " today" : ""}" style="--gc:${goal ? gcolor(goal.name) : "var(--muted)"}" title="${ds}: ${st.s}">${Number(ds.slice(8))}</span>`;
+  }
+  $("monthCal").innerHTML = m + "</div>";
+  $("mcSum").textContent = goal ? (mt ? `${goal.name}: ${md} of ${mt} done (${Math.round((100 * md) / mt)}%) · longest run this month: ${bestRun}` : `${goal.name}: no results this month yet`) : "";
 }
+document.addEventListener("click", (e) => {
+  const hg = e.target.closest("[data-hg]"), mc = e.target.closest("[data-mc]"), mg = e.target.closest("[data-mg]");
+  if (hg) { hgOff += Number(hg.dataset.hg); renderStats(); }
+  if (mc) { mcOff += Number(mc.dataset.mc); renderStats(); }
+  if (mg) { mcGoal = mg.dataset.mg; renderStats(); }
+});
 
 // ---------- SCHEDULE ----------
 let openRem = null;
@@ -1248,16 +1402,44 @@ let schedDay = null;                     // "mon".."sun", or "all"; defaults to 
 function renderBoard() {                 // the day picker + summary at the top of Schedule
   const todayKey = wdKey(nowP().date);
   const day = schedDay || todayKey;
-  $("board").innerHTML = [...WEEK, "all"].map((d) => `<button class="${d === day ? "on" : ""}${d === todayKey ? " today" : ""}" data-sd="${d}">${d === "all" ? "All" : DAY_LABEL[d]}</button>`).join("");
+  $("board").innerHTML = [...WEEK, "all"].map((d) => `<button class="${d === day ? "on" : ""}${d === todayKey ? " today" : ""}" data-sd="${d}">${d === "all" ? "Week" : DAY_LABEL[d]}</button>`).join("");
   const list = day === "all" ? cfg.reminders : cfg.reminders.filter((r) => daysToSet(r.days).has(day));
+  renderWeekGrid(day === "all");
   const full = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
   const times = list.map((r) => toMin(r.time));
-  $("schedSum").innerHTML = day === "all" ? `<b>All reminders</b>${list.length} total`
+  $("schedSum").innerHTML = day === "all" ? `<b>Your week</b>${list.length} reminders · tap a block to open that day`
     : `<b>${full[day]}${day === todayKey ? " (today)" : ""}</b>${list.length} goal${list.length === 1 ? "" : "s"}${times.length ? ` · ${fmt12(hhmm(Math.min(...times)))} to ${fmt12(hhmm(Math.max(...times)))}` : ""}`;
 }
 $("board").addEventListener("click", (e) => {
   const b = e.target.closest("[data-sd]"); if (!b) return;
   schedDay = b.dataset.sd; openRem = null; renderBoard(); renderReminders();
+});
+function renderWeekGrid(show) {
+  if (!show) { $("weekGrid").innerHTML = ""; return; }
+  const todayKey = wdKey(nowP().date);
+  const all = cfg.reminders.map((r, i) => ({ r, i, s: toMin(r.time), e: toMin(r.time) + Math.max(r.minutes || 0, 25) }));
+  const recap = toMin(cfg.recap_time);
+  const lo = Math.floor(Math.min(...all.map((x) => x.s), recap) / 60) * 60;
+  const hi = Math.min(1440, Math.ceil(Math.max(...all.map((x) => x.e), recap + 20) / 60) * 60);
+  const PX = window.matchMedia("(max-width: 720px)").matches ? 0.5 : 0.62;
+  const H = Math.round((hi - lo) * PX), y = (m) => Math.round((m - lo) * PX);
+  let html = `<div class="wg"><span></span>${WEEK.map((d) => `<span class="wh${d === todayKey ? " today" : ""}">${DAY_LABEL[d].slice(0, 2)}</span>`).join("")}`;
+  html += `<div class="axis" style="height:${H}px">`;
+  for (let m = lo; m <= hi; m += 120) html += `<span style="top:${y(m)}px">${fmt12(hhmm(m)).replace(":00", "").replace(" ", "")}</span>`;
+  html += `</div>`;
+  for (const d of WEEK) {
+    html += `<div class="col7${d === todayKey ? " today" : ""}" style="height:${H}px"><div class="wl" style="top:${y(recap)}px" title="Recap"></div>`;
+    for (const x of all.filter((x) => daysToSet(x.r.days).has(d))) {
+      const hgt = Math.max(12, Math.round((x.e - x.s) * PX)), c = catFor(x.r.name);
+      html += `<button class="wb" style="--gc:var(--g-${c.k});top:${y(x.s)}px;height:${hgt}px" data-wd="${d}" data-wi="${x.i}" title="${esc(x.r.name)} · ${fmt12(x.r.time)}">${hgt >= 18 ? `<i class="ti ti-${c.icon}"></i>` : ""}</button>`;
+    }
+    html += `</div>`;
+  }
+  $("weekGrid").innerHTML = html + "</div>";
+}
+$("weekGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-wd]"); if (!b) return;
+  schedDay = b.dataset.wd; openRem = Number(b.dataset.wi); renderBoard(); renderReminders();
 });
 function renderReminders() {
   const day = schedDay || wdKey(nowP().date);
