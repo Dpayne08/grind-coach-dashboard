@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#0f0f11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grind Coach">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231c7ed6'/><text x='50' y='70' font-size='62' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>G</text></svg>">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <script>try { document.documentElement.dataset.scheme = localStorage.getItem("gc_scheme") || "clean"; } catch (e) { document.documentElement.dataset.scheme = "clean"; }</script>
 <title>Grind Coach</title>
@@ -27,6 +29,13 @@
     --g-wake: #fcc419; --g-gym: #ff6b6b; --g-meal: #51cf66; --g-class: #4dabf7; --g-work: #9775fa; --g-bed: #3bc9db; --g-other: #adb5bd;
   }
 }
+:root[data-scheme="ascend"] {
+  --bg: #000000; --panel: #0e0e0e; --panel-2: #181818; --text: #f2f2f2; --muted: #8f8f8f; --line: #262626;
+  --accent: #e3311d; --accent-ink: #fff; --good: #4fbf67; --bad: #ff4d3d; --warn: #f2a33a; --shadow: none;
+  --g-wake: #f2a33a; --g-gym: #e3311d; --g-meal: #7fb069; --g-class: #6c9bd2; --g-work: #b4a7d6; --g-bed: #9aa9b5; --g-other: #8f8f8f;
+}
+:root[data-scheme="ascend"] .brand span { color: var(--accent); }
+:root[data-scheme="ascend"] .ds-day.on .n, :root[data-scheme="ascend"] .sched-days button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 :root[data-scheme="midnight"] {
   --bg: #0b1020; --panel: #121a2e; --panel-2: #1a2440; --text: #e8ecf8; --muted: #8a94b2; --line: #24304f;
   --accent: #7aa2ff; --accent-ink: #0b1020; --good: #69db7c; --bad: #ff8787; --warn: #ffd43b; --shadow: none;
@@ -266,7 +275,7 @@ dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
   .bchip { margin: 0; }
 }
 details.rem { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--panel); }
-details.rem > summary { list-style: none; cursor: pointer; padding: 12px; display: grid; grid-template-columns: 34px 76px 1fr auto; gap: 8px; align-items: center; }
+details.rem > summary { list-style: none; cursor: pointer; padding: 12px; display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; }
 details.rem > summary::-webkit-details-marker { display: none; }
 details.rem > summary .e { display: grid; place-items: center; }
 details.rem > summary .t { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -281,6 +290,28 @@ details.rem[open] > summary .chev { transform: rotate(90deg); }
 .days { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .days label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; color: var(--text); background: var(--panel-2); padding: 4px 8px; border-radius: 6px; cursor: pointer; }
 .days input { width: auto; }
+
+/* schedule: one day at a time, top to bottom */
+.sched-days { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 14px; }
+.sched-days button { padding: 8px 0; border-radius: 10px; font-size: 13px; background: transparent; border-color: transparent; color: var(--muted); }
+.sched-days button.today { color: var(--accent); }
+.sched-days button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.sched-sum { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.sched-sum b { color: var(--text); font-size: 18px; display: block; }
+.srow { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; }
+.srow .tm { text-align: right; font-weight: 700; font-size: 13px; padding-top: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.srow .tm small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+.srow details.rem { --gc: var(--g-other); border-left: 4px solid var(--gc); }
+.srow.recap .rowbox { border: 1px dashed var(--line); border-radius: 10px; padding: 12px; color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.srow.recap a { margin-left: auto; font-size: 13px; }
+.rem-grid.basic { grid-template-columns: 1fr 1fr 1fr; }
+.rem-grid.basic .name { grid-column: 1 / -1; }
+details.more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+details.more > summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; list-style: none; padding: 4px 0; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more[open] > summary { margin-bottom: 8px; }
+.add-btn { width: 100%; padding: 12px; border-style: dashed; background: transparent; color: var(--muted); display: inline-flex; justify-content: center; gap: 6px; align-items: center; margin-top: 4px; }
+@media (max-width: 720px) { .rem-grid.basic { grid-template-columns: 1fr 1fr; } .srow { grid-template-columns: 66px 1fr; gap: 8px; } .srow .tm { font-size: 12.5px; } }
 
 /* ---------- COACH ---------- */
 details.voice { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
@@ -409,13 +440,10 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   <!-- SCHEDULE -->
   <section class="view hidden" data-view="schedule">
     <div class="card">
-      <h2>Your week</h2>
-      <div class="board" id="board"></div>
-    </div>
-    <div class="card">
-      <h2>Reminders <span class="sub">· tap one to edit</span></h2>
-      <div id="reminders"></div>
-      <button id="addRem" style="margin-top:4px">+ Add reminder</button>
+      <div class="sched-days" id="board"></div>
+      <div class="sched-sum" id="schedSum"></div>
+      <div class="sched-list" id="reminders"></div>
+      <button id="addRem" class="add-btn"><i class="ti ti-plus"></i> Add reminder</button>
     </div>
   </section>
 
@@ -569,6 +597,7 @@ const iconBlock = (icon, color, size = "") => `<span class="gb ${size}" style="-
 
 // Color schemes (try them live in Settings → Look)
 const SCHEMES = [
+  ["ascend", "Ascend", "Black and red, matches your icon", ["#0e0e0e", "#f2a33a", "#e3311d", "#7fb069", "#6c9bd2", "#b4a7d6", "#9aa9b5"]],
   ["clean", "Clean", "Light and calm, dark at night", ["#f5f5f7", "#f59f00", "#e03131", "#2f9e44", "#1c7ed6", "#7048e8", "#0c8599"]],
   ["midnight", "Midnight", "Deep navy, soft brights", ["#121a2e", "#ffd43b", "#ff8787", "#69db7c", "#74c0fc", "#b197fc", "#66d9e8"]],
   ["sand", "Sand", "Warm paper, earthy tones", ["#efe8dc", "#d4a017", "#c0504d", "#6a8d5a", "#4f7cac", "#8a6aa8", "#4f8a87"]],
@@ -631,7 +660,16 @@ const daysMode = (days) => (typeof days === "string" ? days : "custom");
 function daysLabel(days) {
   if (typeof days === "string") return days[0].toUpperCase() + days.slice(1);
   const s = daysToSet(days);
-  return WEEK.filter((d) => s.has(d)).map((d) => DAY_LABEL[d]).join(", ");
+  const on = LIST_ORDER.map((d) => s.has(d));          // Sun..Sat, so "Sun–Thu" reads naturally
+  const parts = [];
+  for (let i = 0; i < 7; i++) {
+    if (!on[i]) continue;
+    let j = i; while (j + 1 < 7 && on[j + 1]) j++;
+    const a = DAY_LABEL[LIST_ORDER[i]], b = DAY_LABEL[LIST_ORDER[j]];
+    parts.push(j - i >= 2 ? `${a}–${b}` : j > i ? `${a}, ${b}` : a);
+    i = j;
+  }
+  return parts.join(", ");
 }
 const scheduledOn = (ds) => cfg.reminders.filter((r) => daysToSet(r.days).has(wdKey(ds))).sort((a, b) => toMin(a.time) - toMin(b.time));
 
@@ -1206,43 +1244,64 @@ function renderStats() {
 
 // ---------- SCHEDULE ----------
 let openRem = null;
-function renderBoard() {
+let schedDay = null;                     // "mon".."sun", or "all"; defaults to today
+function renderBoard() {                 // the day picker + summary at the top of Schedule
   const todayKey = wdKey(nowP().date);
-  $("board").innerHTML = WEEK.map((d) => {
-    const items = cfg.reminders.filter((r) => daysToSet(r.days).has(d)).map((r) => ({ t: r.time, n: r.name, c: gcolor(r.name), recap: false }));
-    items.push({ t: cfg.recap_time, n: "Recap", c: "var(--muted)", recap: true });
-    items.sort((a, b) => toMin(a.t) - toMin(b.t));
-    return `<div class="col${d === todayKey ? " today" : ""}"><h3>${DAY_LABEL[d]}</h3>` +
-      items.map((i) => `<div class="bchip${i.recap ? " recap" : ""}" style="--gc:${i.c}"><b>${esc(fmt12(i.t))}</b>${esc(i.n)}</div>`).join("") + `</div>`;
-  }).join("");
+  const day = schedDay || todayKey;
+  $("board").innerHTML = [...WEEK, "all"].map((d) => `<button class="${d === day ? "on" : ""}${d === todayKey ? " today" : ""}" data-sd="${d}">${d === "all" ? "All" : DAY_LABEL[d]}</button>`).join("");
+  const list = day === "all" ? cfg.reminders : cfg.reminders.filter((r) => daysToSet(r.days).has(day));
+  const full = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
+  const times = list.map((r) => toMin(r.time));
+  $("schedSum").innerHTML = day === "all" ? `<b>All reminders</b>${list.length} total`
+    : `<b>${full[day]}${day === todayKey ? " (today)" : ""}</b>${list.length} goal${list.length === 1 ? "" : "s"}${times.length ? ` · ${fmt12(hhmm(Math.min(...times)))} to ${fmt12(hhmm(Math.max(...times)))}` : ""}`;
 }
+$("board").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sd]"); if (!b) return;
+  schedDay = b.dataset.sd; openRem = null; renderBoard(); renderReminders();
+});
 function renderReminders() {
-  const order = cfg.reminders.map((r, i) => i).sort((a, b) => toMin(cfg.reminders[a].time) - toMin(cfg.reminders[b].time) || a - b);
-  $("reminders").innerHTML = order.map((i) => {
+  const day = schedDay || wdKey(nowP().date);
+  const idx = cfg.reminders.map((r, i) => i)
+    .filter((i) => day === "all" || daysToSet(cfg.reminders[i].days).has(day) || i === openRem)
+    .sort((a, b) => toMin(cfg.reminders[a].time) - toMin(cfg.reminders[b].time) || a - b);
+  const rows = idx.map((i) => {
     const r = cfg.reminders[i];
     const mode = daysMode(r.days), set = daysToSet(r.days);
-    return `<details class="rem" data-i="${i}"${openRem === i ? " open" : ""}>
-      <summary><span class="e">${gb(r.name)}</span><span class="t">${esc(fmt12(r.time))}</span>
-        <span><span class="n">${esc(r.name || "(no name)")}</span><br><span class="m">${esc(daysLabel(r.days))}${r.minutes ? ` · ${fmtLen(r.minutes)}` : ""} · ${r.message.length} line${r.message.length === 1 ? "" : "s"} · ${r.max_nags ? `${r.max_nags} re-ping${r.max_nags === 1 ? "" : "s"}` : "no re-pings"}</span></span>
+    const end = r.minutes ? fmt12(hhmm(toMin(r.time) + r.minutes)) : "";
+    const meta = [r.minutes ? fmtLen(r.minutes) : "", day === "all" || mode !== "daily" ? daysLabel(r.days) : ""].filter(Boolean).join(" · ");
+    return { min: toMin(r.time), html: `<div class="srow"><div class="tm">${esc(fmt12(r.time))}${end ? `<small>${esc(end)}</small>` : ""}</div>
+      <details class="rem" data-i="${i}" style="--gc:${gcolor(r.name)}"${openRem === i ? " open" : ""}>
+      <summary><span class="e">${gb(r.name)}</span>
+        <span><span class="n">${esc(r.name || "(no name)")}</span>${meta ? `<br><span class="m">${esc(meta)}</span>` : ""}</span>
         <span class="chev">›</span></summary>
-      <div class="rem-body"><div class="rem-grid">
-        <div class="name"><label>Name</label><input data-f="name" value="${esc(r.name)}"></div>
-        <div><label>Time</label><input data-f="time" type="time" value="${esc(r.time.padStart(5, "0"))}"></div>
-        <div><label>Length (min)</label><input data-f="minutes" type="number" min="0" max="720" step="5" value="${r.minutes}"></div>
-        <div><label>Days</label><select data-f="mode">
-          ${["daily", "weekdays", "weekends", "custom"].map((m) => `<option value="${m}"${m === mode ? " selected" : ""}>${m === "custom" ? "Pick days…" : m[0].toUpperCase() + m.slice(1)}</option>`).join("")}
-        </select></div>
-        <div><label>Re-ping every (min)</label><input data-f="nag_every_min" type="number" min="5" max="720" value="${r.nag_every_min}"></div>
-        <div><label>Max re-pings</label><input data-f="max_nags" type="number" min="0" max="20" value="${r.max_nags}"></div>
-        <div class="full${mode === "custom" ? "" : " hidden"}"><div class="days">
-          ${WEEK.map((d) => `<label><input type="checkbox" data-day="${d}"${set.has(d) ? " checked" : ""}>${DAY_LABEL[d]}</label>`).join("")}
-        </div></div>
-        <div class="full"><label>Messages <span class="hint">· one per line, a random one is sent each time</span></label>
-          <textarea data-f="message" rows="${Math.min(8, Math.max(2, r.message.length + 1))}">${esc(r.message.join("\n"))}</textarea></div>
+      <div class="rem-body">
+        <div class="rem-grid basic">
+          <div class="name"><label>Name</label><input data-f="name" value="${esc(r.name)}"></div>
+          <div><label>Time</label><input data-f="time" type="time" value="${esc(r.time.padStart(5, "0"))}"></div>
+          <div><label>Length (min)</label><input data-f="minutes" type="number" min="0" max="720" step="5" value="${r.minutes}"></div>
+          <div><label>Days</label><select data-f="mode">
+            ${["daily", "weekdays", "weekends", "custom"].map((m) => `<option value="${m}"${m === mode ? " selected" : ""}>${m === "custom" ? "Pick days…" : m[0].toUpperCase() + m.slice(1)}</option>`).join("")}
+          </select></div>
+          <div class="full${mode === "custom" ? "" : " hidden"}"><div class="days">
+            ${WEEK.map((d) => `<label><input type="checkbox" data-day="${d}"${set.has(d) ? " checked" : ""}>${DAY_LABEL[d]}</label>`).join("")}
+          </div></div>
+        </div>
+        <details class="more"><summary>Messages and re-pings (${r.message.length} line${r.message.length === 1 ? "" : "s"}) ›</summary>
+          <div class="rem-grid basic">
+            <div><label>Re-ping every (min)</label><input data-f="nag_every_min" type="number" min="5" max="720" value="${r.nag_every_min}"></div>
+            <div><label>Max re-pings</label><input data-f="max_nags" type="number" min="0" max="20" value="${r.max_nags}"></div>
+            <div class="full"><label>Messages <span class="hint">· one per line, a random one is sent each time</span></label>
+              <textarea data-f="message" rows="${Math.min(8, Math.max(2, r.message.length + 1))}">${esc(r.message.join("\n"))}</textarea></div>
+          </div>
+        </details>
+        <div class="row" style="margin-top:8px; justify-content:flex-end"><button class="ghost danger" data-act="del">Delete reminder</button></div>
       </div>
-      <div class="row" style="margin-top:8px; justify-content:flex-end"><button class="ghost danger" data-act="del">Delete reminder</button></div></div>
-    </details>`;
-  }).join("") || `<p class="hint">No reminders yet.</p>`;
+    </details></div>` };
+  });
+  if (day !== "all") rows.push({ min: toMin(cfg.recap_time), html: `<div class="srow recap"><div class="tm">${esc(fmt12(cfg.recap_time))}</div>
+    <div class="rowbox">${iconBlock("notes", "var(--muted)", "sm")} Nightly recap <a href="#settings">Change</a></div></div>` });
+  rows.sort((a, b) => a.min - b.min);
+  $("reminders").innerHTML = idx.length ? rows.map((x) => x.html).join("") : `<p class="hint">Nothing scheduled this day.</p>` + (rows[0]?.html || "");
 }
 
 // ---------- COACH ----------
