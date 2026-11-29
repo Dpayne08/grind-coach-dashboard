@@ -401,6 +401,35 @@ details.more[open] > summary { margin-bottom: 8px; }
 .add-btn { width: 100%; padding: 12px; border-style: dashed; background: transparent; color: var(--muted); display: inline-flex; justify-content: center; gap: 6px; align-items: center; margin-top: 4px; }
 @media (max-width: 720px) { .rem-grid.basic { grid-template-columns: 1fr 1fr; } .srow { grid-template-columns: 66px 1fr; gap: 8px; } .srow .tm { font-size: 12.5px; } }
 
+/* checklist view */
+.seg2 { display: inline-flex; background: var(--panel-2); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg2 button { border: none; background: transparent; padding: 5px 10px; font-size: 12.5px; border-radius: 8px; color: var(--muted); }
+.seg2 button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.cl-progress { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.cl-progress b { color: var(--text); }
+.cl-bar { height: 6px; border-radius: 3px; background: var(--panel-2); margin-top: 6px; overflow: hidden; }
+.cl-bar i { display: block; height: 100%; background: var(--good); border-radius: 3px; transition: width .3s; }
+.cl-row { --gc: var(--g-other); display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); user-select: none; }
+.cl-row:last-of-type { border-bottom: none; }
+.cl-row[data-cl] { cursor: pointer; }
+.cl-row[data-cl]:active { background: var(--panel-2); }
+.cl-box { width: 30px; height: 30px; border-radius: 9px; border: 2.5px solid var(--gc); display: grid; place-items: center; color: transparent; font-size: 18px; transition: background .15s; }
+.cl-row.done .cl-box { background: var(--gc); color: var(--panel); }
+.cl-row.skipped .cl-box { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.cl-txt { display: grid; min-width: 0; }
+.cl-name { font-weight: 700; font-size: 15.5px; }
+.cl-row.done .cl-name, .cl-row.skipped .cl-name { text-decoration: line-through; color: var(--muted); }
+.cl-meta { font-size: 12.5px; color: var(--muted); }
+.cl-meta .chip { font-size: 11px; padding: 1px 7px; }
+.cl-row.next .cl-name::after { content: "NEXT"; margin-left: 8px; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--accent); background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; vertical-align: 2px; }
+.cl-more { border: none; background: transparent; color: var(--muted); padding: 6px; font-size: 18px; }
+.tw-list li.tap { cursor: pointer; padding: 4px 0; }
+.tw-l { display: inline-flex; align-items: center; gap: 10px; }
+.tw-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--g-gym); display: grid; place-items: center; color: transparent; font-size: 13px; flex: none; }
+.tw-list li .tw-box { color: transparent; font-size: 13px; }
+.tw-list li.done .tw-box { background: var(--g-gym); color: var(--panel); }
+.tw-list li .tw-l { color: var(--text); font-size: 14px; white-space: normal; }
+
 /* ---------- TRAIN ---------- */
 .edit-toggle { padding: 5px 10px; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
 .edit-toggle.on { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -431,8 +460,8 @@ details.more[open] > summary { margin-bottom: 8px; }
 .rules { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
 .tw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .tw-list li { display: flex; justify-content: space-between; gap: 10px; }
-.tw-list li span:last-child { color: var(--muted); white-space: nowrap; font-size: 13px; }
-.tw-list li.done span:first-child { text-decoration: line-through; color: var(--muted); }
+.tw-list li > span:last-child { color: var(--muted); white-space: nowrap; font-size: 13px; }
+.tw-list li.done:not(.tap) > span:first-child, .tw-list li.done .tw-n { text-decoration: line-through; color: var(--muted); }
 .form-grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
 .form-grid .full { grid-column: 1 / -1; }
 @media (max-width: 720px) { .split-days { gap: 4px; } .split-days button .r { font-size: 11px; } .split-edit-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -533,7 +562,8 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
         <div class="card hero" id="hero"></div>
         <div class="card hidden" id="todayWorkout"></div>
         <div class="card">
-          <h2 id="dayTitle">Today's plan</h2>
+          <div class="cardhead"><h2 id="dayTitle">Today's plan</h2><span class="sub"></span>
+            <div class="seg2" id="dvMode"><button data-dvm="timeline">Timeline</button><button data-dvm="checklist">Checklist</button></div></div>
           <div class="dayview" id="dayView"></div>
         </div>
       </div>
@@ -1261,7 +1291,8 @@ function renderTodayWorkout(ds, now) {
   box.innerHTML = `<div class="cardhead"><h2>${ds === now.date ? "Today's workout" : "Workout"}</h2><span class="sub">${done.size}/${exs.length} done</span>
       <a class="btn" href="#train" style="padding:5px 10px;font-size:13px">Open</a></div>
     <div class="rt-head">${gb("Gym", "")}<div><div style="font-weight:800;font-size:18px">${esc(rt.name)} day</div><div class="when">${esc(rt.focus)}</div></div></div>
-    <ul class="tw-list">${exs.map((e, i) => `<li class="${done.has(i) ? "done" : ""}"><span>${esc(e.name)}</span><span>${esc(e.sets)}</span></li>`).join("")}
+    <ul class="tw-list">${exs.map((e, i) => `<li class="${done.has(i) ? "done" : ""}${ds === now.date ? " tap" : ""}" ${ds === now.date ? `data-twex="${i}" data-date="${ds}" data-rt="${esc(rt.name)}"` : ""}>
+      <span class="tw-l">${ds === now.date ? `<span class="tw-box"><i class="ti ti-check"></i></span>` : ""}<span class="tw-n">${esc(e.name)}</span></span><span>${esc(e.sets)}</span></li>`).join("")}
     ${rt.finisher ? `<li><span>Finisher: ${esc(rt.finisher)}</span><span></span></li>` : ""}</ul>`;
 }
 
@@ -1342,6 +1373,17 @@ document.addEventListener("input", (e) => {
   }
 });
 
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-dvm]");
+  if (m) { store.set("gc_dayview", m.dataset.dvm); renderToday(); return; }
+  const more = e.target.closest("[data-clmore]");
+  if (more) { e.stopPropagation(); openSheet(more.dataset.date, more.dataset.key); return; }
+  const row = e.target.closest(".cl-row[data-cl]");
+  if (row) markGoal(row.dataset.date, row.dataset.key, row.dataset.state === "done" ? "undo" : "done");
+  const tw = e.target.closest("[data-twex]");
+  if (tw) { toggleEx(tw.dataset.date, tw.dataset.rt, Number(tw.dataset.twex)); renderToday(); }
+});
+
 // ---------- day picker strip ----------
 let selDay = null;                       // null = today
 function dayResult(ds, now) {
@@ -1381,6 +1423,38 @@ $("dayStrip").addEventListener("click", (e) => {
 
 // ---------- day view ----------
 function renderDayView(ds, now, next) {
+  const mode = store.get("gc_dayview") || "timeline";
+  document.querySelectorAll("#dvMode button").forEach((b) => b.classList.toggle("on", b.dataset.dvm === mode));
+  if (mode === "checklist") return renderChecklist(ds, now, next);
+  return renderTimeline(ds, now, next);
+}
+// Checklist view: every goal in time order; tap to cross off (tap again to un-cross)
+function renderChecklist(ds, now, next) {
+  const isToday = ds === now.date, can = canMark(ds, now);
+  const items = scheduledOn(ds).map((r) => ({ r, st: statusFor(ds, r, now) }));
+  $("dayView").style.height = "";
+  if (!items.length) { $("dayView").innerHTML = `<div class="dv-empty">${iconBlock("beach", "var(--muted)")} No goals scheduled ${isToday ? "today" : "this day"}.</div>`; return; }
+  const done = items.filter((x) => x.st.s === "done").length;
+  $("dayView").innerHTML = `<div class="cl-progress"><b>${done} of ${items.length}</b> crossed off<div class="cl-bar"><i style="width:${Math.round((100 * done) / items.length)}%"></i></div></div>` +
+    items.map(({ r, st }) => {
+      const s = st.s, key = slug(r.name), rt = isWorkoutGoal(r) ? routineFor(ds) : null;
+      const isDone = s === "done", isSkip = s === "skip" || s === "missed";
+      const a = fmt12(r.time), end = r.minutes ? fmt12(hhmm(toMin(r.time) + r.minutes)) : "";
+      const meta = [end ? (a.slice(-2) === end.slice(-2) ? `${a.slice(0, -3)} – ${end}` : `${a} – ${end}`) : a,
+        rt ? `${rt.name} day` : "",
+        isToday && s === "upcoming" ? fmtIn(st.inMin) : "",
+        s === "waiting" ? `<span class="chip waiting">Waiting</span>` : "",
+        s === "skip" ? `<span class="chip skip">Skipped</span>` : s === "missed" ? `<span class="chip missed">No answer</span>` : "",
+        st.syncing ? `<span class="chip">syncing</span>` : ""].filter(Boolean).join(" · ");
+      return `<div class="cl-row${isDone ? " done" : ""}${isSkip ? " skipped" : ""}${isToday && next && next.r === r ? " next" : ""}" style="--gc:${gcolor(r.name)}"
+          ${can && s !== "off" ? `data-cl="1" data-date="${ds}" data-key="${key}" data-state="${s}"` : ""}>
+        <span class="cl-box" aria-hidden="true"><i class="ti ti-${isSkip ? "x" : "check"}"></i></span>
+        <span class="cl-txt"><span class="cl-name">${esc(r.name)}</span><span class="cl-meta">${meta}</span></span>
+        ${can && s !== "off" ? `<button class="cl-more" data-clmore="1" data-date="${ds}" data-key="${key}" aria-label="More options for ${esc(r.name)}"><i class="ti ti-dots"></i></button>` : ""}
+      </div>`;
+    }).join("") + (can ? `<div class="hint" style="margin-top:8px">Tap to cross off, tap again to undo. ••• for Skip.</div>` : "");
+}
+function renderTimeline(ds, now, next) {
   const isToday = ds === now.date, past = ds < now.date;
   const PX = 52 / 60, MINH = 44;          // 52 px per hour; short items still get room for their name
   const items = scheduledOn(ds).map((r) => ({ r, st: statusFor(ds, r, now), start: toMin(r.time), len: r.minutes || 0 }));
