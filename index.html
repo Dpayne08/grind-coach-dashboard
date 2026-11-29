@@ -401,6 +401,42 @@ details.more[open] > summary { margin-bottom: 8px; }
 .add-btn { width: 100%; padding: 12px; border-style: dashed; background: transparent; color: var(--muted); display: inline-flex; justify-content: center; gap: 6px; align-items: center; margin-top: 4px; }
 @media (max-width: 720px) { .rem-grid.basic { grid-template-columns: 1fr 1fr; } .srow { grid-template-columns: 66px 1fr; gap: 8px; } .srow .tm { font-size: 12.5px; } }
 
+/* ---------- TRAIN ---------- */
+.edit-toggle { padding: 5px 10px; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
+.edit-toggle.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.split-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.split-days button { --gc: var(--g-gym); padding: 8px 2px; border-radius: 12px; display: grid; gap: 3px; justify-items: center; background: var(--panel-2); border-color: transparent; }
+.split-days button .w { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+.split-days button .r { font-size: 12.5px; font-weight: 700; color: var(--gc); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.split-days button.rest .r { color: var(--muted); font-weight: 500; }
+.split-days button.today .w { color: var(--accent); }
+.split-days button.on { background: color-mix(in srgb, var(--gc) 16%, var(--panel)); border-color: var(--gc); }
+.split-days button.rest.on { --gc: var(--muted); }
+.split-edit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.split-edit-grid label { font-size: 11px; text-transform: uppercase; font-weight: 700; text-align: center; }
+.split-edit-grid select { padding: 6px 2px; font-size: 12.5px; }
+.rt-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.rt-head .big { font-size: 22px; font-weight: 800; }
+.rt-head .when { color: var(--muted); font-size: 13.5px; }
+.ex { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ex:last-child { border-bottom: none; }
+.ex .no { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ex.done .no { background: var(--g-gym); border-color: var(--g-gym); color: var(--panel); }
+.ex .nm { font-weight: 700; }
+.ex.done .nm { text-decoration: line-through; color: var(--muted); }
+.ex .tip { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.ex .sets { font-size: 13px; font-weight: 700; background: var(--panel-2); padding: 3px 9px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex.fin { cursor: default; }
+.ex.fin .no { border-style: dashed; }
+.rules { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.tw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.tw-list li { display: flex; justify-content: space-between; gap: 10px; }
+.tw-list li span:last-child { color: var(--muted); white-space: nowrap; font-size: 13px; }
+.tw-list li.done span:first-child { text-decoration: line-through; color: var(--muted); }
+.form-grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.form-grid .full { grid-column: 1 / -1; }
+@media (max-width: 720px) { .split-days { gap: 4px; } .split-days button .r { font-size: 11px; } .split-edit-grid { grid-template-columns: repeat(4, 1fr); } }
+
 /* ---------- COACH ---------- */
 details.voice { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
 details.voice > summary { list-style: none; cursor: pointer; padding: 12px; display: flex; gap: 10px; align-items: center; font-weight: 600; }
@@ -423,7 +459,7 @@ details.voice .body { padding: 0 12px 12px; }
 nav.bottom { display: none; }
 @media (max-width: 720px) {
   .tabs { display: none; }
-  nav.bottom { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  nav.bottom { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   nav.bottom a { text-decoration: none; color: var(--muted); display: grid; justify-items: center; gap: 1px; font-size: 11px; font-weight: 600; padding: 4px 0; }
   nav.bottom a .ti { font-size: 23px; }
   nav.bottom a.on { color: var(--accent); }
@@ -455,6 +491,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
       <a href="#today" data-v="today">Today</a>
       <a href="#stats" data-v="stats">Stats</a>
       <a href="#schedule" data-v="schedule">Schedule</a>
+      <a href="#train" data-v="train">Train</a>
       <a href="#coach" data-v="coach">Coach</a>
       <a href="#settings" data-v="settings">Settings</a>
     </nav>
@@ -494,6 +531,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
     <div class="today-grid">
       <div class="stack">
         <div class="card hero" id="hero"></div>
+        <div class="card hidden" id="todayWorkout"></div>
         <div class="card">
           <h2 id="dayTitle">Today's plan</h2>
           <div class="dayview" id="dayView"></div>
@@ -541,6 +579,17 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   </section>
 
   <!-- COACH -->
+  <section class="view hidden" data-view="train">
+    <div class="card">
+      <div class="cardhead"><h2>Your split</h2><span class="sub">tap a day</span>
+        <button id="trainEdit" class="edit-toggle"><i class="ti ti-pencil"></i> Edit</button></div>
+      <div class="split-days" id="splitDays"></div>
+      <div id="splitEdit" class="hidden"></div>
+    </div>
+    <div class="card" id="routineCard"></div>
+    <div class="card" id="rulesCard"></div>
+  </section>
+
   <section class="view hidden" data-view="coach">
     <div class="card">
       <h2>Coach voice <span class="sub">· one line per row, picked at random. {name} becomes the goal's name.</span></h2>
@@ -613,6 +662,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   <a href="#today" data-v="today"><i class="ti ti-sun"></i>Today</a>
   <a href="#stats" data-v="stats"><i class="ti ti-chart-bar"></i>Stats</a>
   <a href="#schedule" data-v="schedule"><i class="ti ti-calendar"></i>Schedule</a>
+  <a href="#train" data-v="train"><i class="ti ti-barbell"></i>Train</a>
   <a href="#coach" data-v="coach"><i class="ti ti-speakerphone"></i>Coach</a>
   <a href="#settings" data-v="settings"><i class="ti ti-settings"></i>Settings</a>
 </nav>
@@ -877,6 +927,30 @@ max_nags = ${r.max_nags}
 [personality]
 `;
   for (const [k] of PERS) s += writeList(k, c.personality[k] || []);
+  if (c.routines.length || Object.keys(c.workouts.days).length) {
+    s += `
+# ------------------------------------------------------------
+#  WORKOUTS
+#  Which routine goes with which day, and what's in each one.
+#  goal       The reminder that gets today's workout added to it.
+#  mon..sun   A routine name from below. Leave a day out to rest.
+#  rules      How to train. Shown on the dashboard's Train tab.
+#  Each exercise is one line: "Name | sets x reps | tip".
+# ------------------------------------------------------------
+[workouts]
+goal = ${q(c.workouts.goal)}
+`;
+    for (const d of WEEK) if (c.workouts.days[d]) s += `${d} = ${q(c.workouts.days[d])}\n`;
+    s += writeList("rules", c.workouts.rules);
+    for (const r of c.routines) {
+      s += `
+[[routines]]
+name = ${q(r.name)}
+focus = ${q(r.focus)}
+finisher = ${q(r.finisher)}
+` + writeList("exercises", r.exercises);
+    }
+  }
   return s;
 }
 
@@ -899,6 +973,13 @@ function normalize(raw) {
       nag_every_min: Number(r.nag_every_min ?? 30), max_nags: Number(r.max_nags ?? 2),
     })),
     personality: Object.fromEntries(PERS.map(([k]) => [k, (Array.isArray(p[k]) ? p[k] : p[k] ? [p[k]] : []).map(String)])),
+    workouts: {
+      goal: String(raw.workouts?.goal ?? "Gym"),
+      days: Object.fromEntries(WEEK.filter((d) => raw.workouts?.[d]).map((d) => [d, String(raw.workouts[d])])),
+      rules: (Array.isArray(raw.workouts?.rules) ? raw.workouts.rules : []).map(String),
+    },
+    routines: (raw.routines || []).map((r) => ({ name: String(r.name ?? ""), focus: String(r.focus ?? ""), finisher: String(r.finisher ?? ""),
+      exercises: (Array.isArray(r.exercises) ? r.exercises : []).map(String) })),
   };
 }
 
@@ -926,6 +1007,14 @@ function validate(c) {
       perDay[key] = true;
     }
   });
+  const rnames = new Set();
+  c.routines.forEach((r, i) => {
+    const n = r.name.trim().toLowerCase();
+    if (!n) errs.push(`Workout routine #${i + 1} needs a name.`);
+    else if (rnames.has(n)) errs.push(`Two workout routines are called "${r.name}". Rename one.`);
+    rnames.add(n);
+  });
+  for (const [d, v] of Object.entries(c.workouts.days)) if (!rnames.has(v.trim().toLowerCase())) errs.push(`${DAY_LABEL[d]} is set to "${v}", but there's no routine with that name.`);
   return errs;
 }
 
@@ -1007,7 +1096,7 @@ async function refresh() {
 // ---------- routing ----------
 function route() {
   const v = (location.hash || "#today").slice(1);
-  view = ["today", "stats", "schedule", "coach", "settings"].includes(v) ? v : "today";
+  view = ["today", "stats", "schedule", "train", "coach", "settings"].includes(v) ? v : "today";
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("hidden", s.dataset.view !== view));
   document.querySelectorAll("[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === view));
   $("saveMsg").innerHTML = "";
@@ -1072,7 +1161,7 @@ function renderToday() {
     hero.style.setProperty("--hc", gcolor(next.r.name));
     hero.innerHTML = `${dateLine}<div class="label"><i class="ti ti-arrow-right"></i> Next up · ${fmtIn(next.st.inMin)}</div>
       <div class="bigrow">${gb(next.r.name, "lg")}<div><div class="big">${esc(next.r.name)}</div>
-      <div class="when">${fmt12(next.r.time)}</div></div></div>
+      <div class="when">${fmt12(next.r.time)}${isWorkoutGoal(next.r) && routineFor(now.date) ? ` · ${esc(routineFor(now.date).name)} day` : ""}</div></div></div>
       ${line ? `<div class="quote">“${esc(line.replaceAll("{name}", next.r.name))}”</div>` : ""}
       <div class="actions"><button data-mark="done" data-date="${now.date}" data-key="${slug(next.r.name)}"><i class="ti ti-check"></i> Already done</button>${tgBtn}</div>${progress}`;
   } else {
@@ -1094,6 +1183,7 @@ function renderToday() {
     `${esc(prettyDay(ds, { weekday: "long", month: "short", day: "numeric" }))} <span class="sub">· ${ds < now.date ? "results" : "planned"}</span>`;
   renderDayView(ds, now, next);
   if (ds !== now.date) renderDaySummary(ds, now);
+  renderTodayWorkout(ds, now);
 
   // streaks, most at stake first
   const goals = state.summary?.goals?.length ? state.summary.goals
@@ -1159,6 +1249,98 @@ function celebrate(n) {
   document.body.appendChild(box);
   setTimeout(() => box.remove(), 3300);
 }
+
+// Today's workout (or the selected day's), with tap-to-tick exercises
+function renderTodayWorkout(ds, now) {
+  const box = $("todayWorkout"), rt = routineFor(ds);
+  const gym = scheduledOn(ds).find(isWorkoutGoal);
+  if (!rt || !gym) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  const done = new Set(exDone(ds, rt.name));
+  const exs = rt.exercises.map(parseEx);
+  box.innerHTML = `<div class="cardhead"><h2>${ds === now.date ? "Today's workout" : "Workout"}</h2><span class="sub">${done.size}/${exs.length} done</span>
+      <a class="btn" href="#train" style="padding:5px 10px;font-size:13px">Open</a></div>
+    <div class="rt-head">${gb("Gym", "")}<div><div style="font-weight:800;font-size:18px">${esc(rt.name)} day</div><div class="when">${esc(rt.focus)}</div></div></div>
+    <ul class="tw-list">${exs.map((e, i) => `<li class="${done.has(i) ? "done" : ""}"><span>${esc(e.name)}</span><span>${esc(e.sets)}</span></li>`).join("")}
+    ${rt.finisher ? `<li><span>Finisher: ${esc(rt.finisher)}</span><span></span></li>` : ""}</ul>`;
+}
+
+// ---------- TRAIN tab ----------
+let trainDay = null, trainEditing = false;
+function renderTrain() {
+  const now = nowP(), todayKey = wdKey(now.date);
+  const day = trainDay || todayKey;
+  const dsFor = (d) => addDays(now.date, WEEK.indexOf(d) - WEEK.indexOf(todayKey));
+  $("trainEdit").classList.toggle("on", trainEditing);
+  $("trainEdit").innerHTML = trainEditing ? `<i class="ti ti-check"></i> Done editing` : `<i class="ti ti-pencil"></i> Edit`;
+  $("splitDays").innerHTML = WEEK.map((d) => {
+    const rt = routineFor(dsFor(d));
+    return `<button class="${d === day ? "on" : ""}${d === todayKey ? " today" : ""}${rt ? "" : " rest"}" data-td="${d}">
+      <span class="w">${DAY_LABEL[d]}</span><span class="r">${rt ? esc(rt.name) : "Rest"}</span></button>`;
+  }).join("");
+  const opts = (cur) => `<option value="">Rest</option>` + cfg.routines.map((r) => `<option${r.name.toLowerCase() === String(cur || "").toLowerCase() ? " selected" : ""}>${esc(r.name)}</option>`).join("");
+  $("splitEdit").classList.toggle("hidden", !trainEditing);
+  $("splitEdit").innerHTML = `<div class="split-edit-grid">${WEEK.map((d) => `<label>${DAY_LABEL[d]}<select data-sday="${d}">${opts(cfg.workouts.days[d])}</select></label>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button id="addRoutine"><i class="ti ti-plus"></i> New routine</button></div>`;
+
+  const ds = dsFor(day), rt = routineFor(ds), ri = rt ? cfg.routines.indexOf(rt) : -1;
+  if (!rt) {
+    $("routineCard").innerHTML = `<div class="rt-head">${iconBlock("bed", "var(--muted)", "lg")}<div><div class="big">Rest day</div><div class="when">Recover, eat well, sleep. Light walking is fine.</div></div></div>`;
+  } else if (trainEditing) {
+    $("routineCard").innerHTML = `<h2>Edit ${esc(rt.name)}</h2><div class="form-grid" data-ri="${ri}">
+      <div><label>Name</label><input data-rf="name" value="${esc(rt.name)}"></div>
+      <div><label>Focus</label><input data-rf="focus" value="${esc(rt.focus)}"></div>
+      <div class="full"><label>Exercises <span class="hint">· one per line: Name | sets x reps | tip</span></label>
+        <textarea data-rf="exercises" rows="${Math.max(6, rt.exercises.length + 1)}">${esc(rt.exercises.join("\n"))}</textarea></div>
+      <div class="full"><label>Finisher</label><input data-rf="finisher" value="${esc(rt.finisher)}"></div></div>
+      <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="ghost danger" data-delrt="${ri}">Delete routine</button></div>`;
+  } else {
+    const done = new Set(day === todayKey ? exDone(ds, rt.name) : []);
+    $("routineCard").innerHTML = `<div class="rt-head">${gb("Gym", "lg")}<div><div class="big">${esc(rt.name)} day</div><div class="when">${esc(rt.focus)}${day === todayKey ? " · today" : ""}</div></div></div>
+      ${rt.exercises.map(parseEx).map((e, i) => `<div class="ex${done.has(i) ? " done" : ""}" ${day === todayKey ? `data-ex="${i}"` : ""}>
+        <span class="no">${done.has(i) ? `<i class="ti ti-check"></i>` : i + 1}</span>
+        <div><div class="nm">${esc(e.name)}</div>${e.tip ? `<div class="tip">${esc(e.tip)}</div>` : ""}</div><span class="sets">${esc(e.sets)}</span></div>`).join("")}
+      ${rt.finisher ? `<div class="ex fin"><span class="no"><i class="ti ti-run"></i></span><div><div class="nm">Finisher</div><div class="tip">${esc(rt.finisher)}</div></div><span></span></div>` : ""}
+      ${day === todayKey ? `<div class="hint" style="margin-top:8px">Tap an exercise when you finish it. This is just for you, on this device.</div>` : ""}`;
+  }
+  $("rulesCard").innerHTML = trainEditing
+    ? `<h2>How to train</h2><textarea data-rules rows="${Math.max(5, cfg.workouts.rules.length + 1)}">${esc(cfg.workouts.rules.join("\n"))}</textarea><div class="hint">One rule per line.</div>`
+    : `<h2>How to train</h2>${cfg.workouts.rules.length ? `<ul class="rules">${cfg.workouts.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : `<p class="hint">No rules yet.</p>`}`;
+}
+$("trainEdit").onclick = () => { trainEditing = !trainEditing; renderTrain(); };
+document.addEventListener("click", (e) => {
+  const td = e.target.closest("[data-td]");
+  if (td) { trainDay = td.dataset.td; renderTrain(); return; }
+  const ex = e.target.closest(".ex[data-ex]");
+  if (ex) { const now = nowP(), rt = routineFor(now.date); if (rt) { toggleEx(now.date, rt.name, Number(ex.dataset.ex)); renderTrain(); } return; }
+  if (e.target.closest("#addRoutine")) {
+    let n = 1; while (cfg.routines.some((r) => r.name === `New routine ${n}`)) n++;
+    cfg.routines.push({ name: `New routine ${n}`, focus: "", finisher: "", exercises: ["Exercise | 3 x 10 | tip"] });
+    markDirty(); renderTrain(); flash(`Added "New routine ${n}". Pick it for a day above to edit it.`); return;
+  }
+  const del = e.target.closest("[data-delrt]");
+  if (del) {
+    const r = cfg.routines[Number(del.dataset.delrt)];
+    if (!confirm(`Delete the "${r.name}" routine? Days using it become rest days. (Nothing changes until you press Save.)`)) return;
+    cfg.routines.splice(Number(del.dataset.delrt), 1);
+    for (const d of WEEK) if ((cfg.workouts.days[d] || "").toLowerCase() === r.name.toLowerCase()) delete cfg.workouts.days[d];
+    markDirty(); renderTrain();
+  }
+});
+document.addEventListener("input", (e) => {
+  if (view !== "train") return;
+  const sd = e.target.dataset.sday;
+  if (sd) { if (e.target.value) cfg.workouts.days[sd] = e.target.value; else delete cfg.workouts.days[sd]; markDirty(); renderTrain(); return; }
+  if (e.target.matches("[data-rules]")) { cfg.workouts.rules = e.target.value.split("\n").map((x) => x.trim()).filter(Boolean); markDirty(); return; }
+  const f = e.target.dataset.rf, box = e.target.closest("[data-ri]");
+  if (f && box) {
+    const r = cfg.routines[Number(box.dataset.ri)], old = r.name;
+    if (f === "exercises") r.exercises = e.target.value.split("\n").map((x) => x.trim()).filter(Boolean);
+    else r[f] = e.target.value;
+    if (f === "name") for (const d of WEEK) if ((cfg.workouts.days[d] || "") === old) cfg.workouts.days[d] = r.name;   // keep days pointing at it
+    markDirty();
+  }
+});
 
 // ---------- day picker strip ----------
 let selDay = null;                       // null = today
@@ -1242,7 +1424,7 @@ function renderDayView(ds, now, next) {
     const when = it.len ? (a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`) : a;
     const w = `(100% - 56px) / ${it.ncol}`;
     html += `<div class="${cls}" ${can ? `data-can="1" data-date="${ds}" data-key="${key}"` : ""} style="--gc:${gcolor(it.r.name)};top:${y(it.start)}px;height:${Math.max(MINH, Math.round(it.len * PX))}px;left:calc(56px + ${w} * ${it.col});width:calc(${w} - 4px)">
-      ${gb(it.r.name, "sm")}<div class="bx"><div class="bn">${esc(it.r.name)}</div><div class="bt">${when}${chip ? (chip.startsWith(" ·") ? chip : " " + chip) : ""}</div></div>${ck}</div>`;
+      ${gb(it.r.name, "sm")}<div class="bx"><div class="bn">${esc(it.r.name)}</div><div class="bt">${when}${isWorkoutGoal(it.r) && routineFor(ds) ? ` · <b>${esc(routineFor(ds).name)}</b>` : ""}${chip ? (chip.startsWith(" ·") ? chip : " " + chip) : ""}</div></div>${ck}</div>`;
   }
   html += `<div class="dv-mark" style="top:${y(recap)}px"><span><i class="ti ti-notes"></i> Recap ${fmt12(cfg.recap_time)}</span></div>`;
   if (isToday && now.mins >= lo && now.mins <= hi) html += `<div class="dv-now" style="top:${y(now.mins)}px"><span>${fmt12(hhmm(now.mins)).replace(" AM", "").replace(" PM", "")}</span></div>`;
@@ -1347,6 +1529,19 @@ document.addEventListener("click", (e) => {
   const blk = e.target.closest(".blk[data-key]");
   if (blk && blk.dataset.can) openSheet(blk.dataset.date, blk.dataset.key);
 });
+
+// ---------- workouts ----------
+function routineFor(ds) {
+  const n = cfg.workouts?.days?.[wdKey(ds)];
+  return n ? cfg.routines.find((r) => r.name.toLowerCase() === n.toLowerCase()) || null : null;
+}
+const isWorkoutGoal = (r) => slug(r.name) === slug(cfg.workouts?.goal || "Gym");
+const parseEx = (line) => { const [name, sets, tip] = String(line).split("|").map((x) => x.trim()); return { name: name || "", sets: sets || "", tip: tip || "" }; };
+function exDone(ds, rname) { try { return JSON.parse(store.get(`gc_ex_${ds}_${rname}`) || "[]"); } catch { return []; } }
+function toggleEx(ds, rname, i) {
+  const d = new Set(exDone(ds, rname)); d.has(i) ? d.delete(i) : d.add(i);
+  store.set(`gc_ex_${ds}_${rname}`, JSON.stringify([...d]));
+}
 
 // ---------- STATS ----------
 let hgOff = 0, mcOff = 0, mcGoal = null;
@@ -1556,6 +1751,7 @@ function renderAll() {
   if (view === "stats") renderStats();
   if (view === "schedule") { renderBoard(); renderReminders(); }
   if (view === "coach") renderPers();
+  if (view === "train") renderTrain();
   if (view === "settings") renderSettings();
   markDirty();
 }
