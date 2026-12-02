@@ -430,6 +430,46 @@ details.more[open] > summary { margin-bottom: 8px; }
 .tw-list li.done .tw-box { background: var(--g-gym); color: var(--panel); }
 .tw-list li .tw-l { color: var(--text); font-size: 14px; white-space: normal; }
 
+/* ---------- FOOD ---------- */
+.ft-big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ft-big b { font-size: 38px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ft-big span { color: var(--muted); font-weight: 600; }
+.ft-left { font-weight: 700; margin: 6px 0 10px; }
+.ft-left.over { color: var(--bad); } .ft-left.ok { color: var(--good); }
+.ft-bar { height: 12px; border-radius: 6px; background: var(--panel-2); overflow: hidden; margin-bottom: 14px; }
+.ft-bar i { display: block; height: 100%; border-radius: 6px; background: var(--g-meal); transition: width .3s; }
+.ft-bar.over i { background: var(--bad); }
+.ft-bar.pro i { background: var(--g-class); }
+.ft-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px; }
+.ft-row b { font-variant-numeric: tabular-nums; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.presets button { text-align: left; padding: 10px 12px; border-radius: 12px; display: grid; gap: 2px; background: color-mix(in srgb, var(--g-meal) 9%, var(--panel-2)); border-color: transparent; }
+.presets button b { font-size: 14px; }
+.presets button span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.presets button:active { transform: scale(.97); }
+.food-form { margin-top: 8px; }
+.chk { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; }
+.chk input { width: auto; }
+.fl-row { display: grid; grid-template-columns: 58px 1fr auto 30px; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.fl-row:last-child { border-bottom: none; }
+.fl-row .tm { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.fl-row .nm { font-weight: 600; }
+.fl-row .mc { color: var(--muted); font-size: 13px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fl-row button { border: none; background: transparent; color: var(--muted); padding: 4px; font-size: 16px; }
+.fw { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; }
+.fw .b { display: grid; gap: 4px; justify-items: center; font-size: 11px; color: var(--muted); font-weight: 600; }
+.fw .t { position: relative; width: 100%; max-width: 34px; height: 80px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+.fw .f { position: absolute; left: 0; right: 0; bottom: 0; background: var(--g-meal); }
+.fw .f.over { background: var(--bad); }
+.fw .goal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--muted); }
+.me-row { display: grid; grid-template-columns: 1fr 80px 70px 30px; gap: 6px; margin-bottom: 6px; align-items: center; }
+.me-row input { padding: 6px 8px; font-size: 13.5px; }
+.me-row button { border: none; background: transparent; color: var(--bad); font-size: 16px; padding: 4px; }
+.me-head { display: grid; grid-template-columns: 1fr 80px 70px 30px; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.calc-res { background: var(--panel-2); border-radius: 12px; padding: 12px; font-size: 14px; }
+.calc-res b { font-size: 18px; }
+.tf-row { display: flex; justify-content: space-between; font-size: 13.5px; margin: 8px 0 4px; }
+
 /* ---------- TRAIN ---------- */
 .edit-toggle { padding: 5px 10px; font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
 .edit-toggle.on { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -441,6 +481,11 @@ details.more[open] > summary { margin-bottom: 8px; }
 .split-days button.today .w { color: var(--accent); }
 .split-days button.on { background: color-mix(in srgb, var(--gc) 16%, var(--panel)); border-color: var(--gc); }
 .split-days button.rest.on { --gc: var(--muted); }
+.cyc-edit { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 6px; align-items: end; }
+.cyc-edit label, #splitEdit > label { font-size: 11px; text-transform: uppercase; font-weight: 700; }
+.cyc-edit select, #cycToday { padding: 6px 4px; font-size: 13px; }
+.cyc-btns { display: flex; gap: 4px; }
+.cyc-btns button { padding: 6px 10px; }
 .split-edit-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
 .split-edit-grid label { font-size: 11px; text-transform: uppercase; font-weight: 700; text-align: center; }
 .split-edit-grid select { padding: 6px 2px; font-size: 12.5px; }
@@ -518,6 +563,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
     <div class="brand">Grind <span>Coach</span></div>
     <nav class="tabs hidden" id="tabs">
       <a href="#today" data-v="today">Today</a>
+      <a href="#food" data-v="food">Food</a>
       <a href="#stats" data-v="stats">Stats</a>
       <a href="#schedule" data-v="schedule">Schedule</a>
       <a href="#train" data-v="train">Train</a>
@@ -569,6 +615,7 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
       </div>
       <div class="stack">
         <div class="card" id="weekcard"></div>
+        <div class="card" id="todayFood"></div>
         <div class="card">
           <h2>Streaks</h2>
           <div class="streaks" id="streaks"></div>
@@ -609,6 +656,56 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
   </section>
 
   <!-- COACH -->
+  <section class="view hidden" data-view="food">
+    <div class="card">
+      <div class="cardhead"><h2 id="foodTitle">Today</h2><span class="sub"></span>
+        <button class="iconbtn" data-fd="-1" aria-label="Previous day"><i class="ti ti-chevron-left"></i></button>
+        <button class="iconbtn" data-fd="1" aria-label="Next day"><i class="ti ti-chevron-right"></i></button></div>
+      <div id="foodTotals"></div>
+    </div>
+    <div class="card">
+      <h2>Quick add <span class="sub">· tap a meal to log it</span></h2>
+      <div class="presets" id="foodPresets"></div>
+      <details class="more" id="foodCustom"><summary>Something else? Add it by hand ›</summary>
+        <div class="form-grid food-form">
+          <div class="full"><label>What did you eat?</label><input id="fName" placeholder="Chipotle bowl"></div>
+          <div><label>Calories</label><input id="fCal" type="number" min="0" max="5000" inputmode="numeric" placeholder="650"></div>
+          <div><label>Protein (g)</label><input id="fPro" type="number" min="0" max="400" inputmode="numeric" placeholder="40"></div>
+          <label class="full chk"><input type="checkbox" id="fSave"> Also save it as a quick-add meal</label>
+          <div class="full"><button class="primary" id="fAdd"><i class="ti ti-plus"></i> Log it</button></div>
+        </div>
+      </details>
+    </div>
+    <div class="card"><h2>Logged</h2><div id="foodLog"></div></div>
+    <div class="card"><h2>Last 7 days</h2><div id="foodWeek"></div></div>
+    <div class="card">
+      <h2>Daily targets</h2>
+      <div class="form-grid">
+        <div><label>Calories</label><input id="tCal" type="number" min="800" max="6000"></div>
+        <div><label>Protein (g)</label><input id="tPro" type="number" min="0" max="400"></div>
+      </div>
+      <details class="more" id="calcBox"><summary>Calculate my targets ›</summary>
+        <div class="form-grid">
+          <div><label>Sex (for the formula)</label><select id="cSex"><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div><label>Age</label><input id="cAge" type="number" min="14" max="90" inputmode="numeric"></div>
+          <div><label>Height (ft)</label><input id="cFt" type="number" min="4" max="7" inputmode="numeric"></div>
+          <div><label>Height (in)</label><input id="cIn" type="number" min="0" max="11" inputmode="numeric"></div>
+          <div><label>Weight (lb)</label><input id="cLb" type="number" min="80" max="500" inputmode="numeric"></div>
+          <div><label>Activity</label><select id="cAct">
+            <option value="1.375">Light (a few workouts a week)</option>
+            <option value="1.55" selected>Moderate (lifting 4–6 days a week)</option>
+            <option value="1.725">Very active (hard training plus an active job or sport)</option></select></div>
+          <div class="full" id="calcOut"></div>
+        </div>
+      </details>
+      <div class="hint">Press Save at the bottom after changing targets or quick-add meals.</div>
+    </div>
+    <div class="card">
+      <h2>Quick-add meals <span class="sub">· edit or delete</span></h2>
+      <div id="mealEditor"></div>
+    </div>
+  </section>
+
   <section class="view hidden" data-view="train">
     <div class="card">
       <div class="cardhead"><h2>Your split</h2><span class="sub">tap a day</span>
@@ -662,6 +759,11 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
       </div>
     </div>
     <div class="card">
+      <h2>Coach voice</h2>
+      <p class="hint" style="margin-top:0">Edit the lines your coach rotates through: re-pings, done and skip replies, weekly verdicts.</p>
+      <a class="btn" href="#coach"><i class="ti ti-speakerphone"></i> Edit coach lines</a>
+    </div>
+    <div class="card">
       <h2>This device</h2>
       <div class="grid g2">
         <div>
@@ -690,10 +792,10 @@ dialog pre { max-height: 60vh; overflow: auto; background: var(--panel-2); paddi
 
 <nav class="bottom hidden" id="bottomNav">
   <a href="#today" data-v="today"><i class="ti ti-sun"></i>Today</a>
-  <a href="#stats" data-v="stats"><i class="ti ti-chart-bar"></i>Stats</a>
-  <a href="#schedule" data-v="schedule"><i class="ti ti-calendar"></i>Schedule</a>
+  <a href="#food" data-v="food"><i class="ti ti-tools-kitchen-2"></i>Food</a>
   <a href="#train" data-v="train"><i class="ti ti-barbell"></i>Train</a>
-  <a href="#coach" data-v="coach"><i class="ti ti-speakerphone"></i>Coach</a>
+  <a href="#schedule" data-v="schedule"><i class="ti ti-calendar"></i>Schedule</a>
+  <a href="#stats" data-v="stats"><i class="ti ti-chart-bar"></i>Stats</a>
   <a href="#settings" data-v="settings"><i class="ti ti-settings"></i>Settings</a>
 </nav>
 
@@ -743,6 +845,7 @@ const PERS = [
 
 let cfg = null, state = null, loadedText = "", sha = null, view = "today", botRun = null;
 let inbox = [];   // check-offs made here that the bot applies on its next run
+let foodLog = {}; // { "YYYY-MM-DD": [{ id, name, cal, protein, at }] }, saved in food.json
 
 // ---------- small helpers ----------
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "goal";
@@ -846,7 +949,17 @@ function daysLabel(days) {
   }
   return parts.join(", ");
 }
-const scheduledOn = (ds) => cfg.reminders.filter((r) => daysToSet(r.days).has(wdKey(ds))).sort((a, b) => toMin(a.time) - toMin(b.time));
+const daysBetween = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
+function cycleSlot(ds) {
+  const w = cfg.workouts;
+  if (!w?.cycle?.length || !w.cycle_start) return null;
+  const n = w.cycle.length;
+  return w.cycle[((daysBetween(w.cycle_start, ds) % n) + n) % n];
+}
+const isRestDay = (ds) => (cycleSlot(ds) || "").toLowerCase() === "rest";
+const scheduledOn = (ds) => cfg.reminders
+  .filter((r) => daysToSet(r.days).has(wdKey(ds)) && !(isRestDay(ds) && slug(r.name) === slug(cfg.workouts?.goal || "Gym")))
+  .sort((a, b) => toMin(a.time) - toMin(b.time));
 
 // ---------- status of one goal on one day (mirrors the bot's rules) ----------
 function entry(ds, key) { return state?.days?.[ds]?.reminders?.[key]; }
@@ -958,19 +1071,22 @@ max_nags = ${r.max_nags}
 [personality]
 `;
   for (const [k] of PERS) s += writeList(k, c.personality[k] || []);
-  if (c.routines.length || Object.keys(c.workouts.days).length) {
+  if (c.routines.length || Object.keys(c.workouts.days).length || c.workouts.cycle.length) {
     s += `
 # ------------------------------------------------------------
 #  WORKOUTS
 #  Which routine goes with which day, and what's in each one.
-#  goal       The reminder that gets today's workout added to it.
-#  mon..sun   A routine name from below. Leave a day out to rest.
+#  goal         The reminder that gets today's workout added to it.
+#               It only goes out on training days (never on "Rest").
+#  cycle        Routines in order, repeating forever ("Rest" = day off).
+#  cycle_start  The date that was day 1 of the cycle ("YYYY-MM-DD").
 #  rules      How to train. Shown on the dashboard's Train tab.
 #  Each exercise is one line: "Name | sets x reps | tip".
 # ------------------------------------------------------------
 [workouts]
 goal = ${q(c.workouts.goal)}
 `;
+    if (c.workouts.cycle.length) s += `cycle_start = ${q(c.workouts.cycle_start)}\ncycle = [${c.workouts.cycle.map(q).join(", ")}]\n`;
     for (const d of WEEK) if (c.workouts.days[d]) s += `${d} = ${q(c.workouts.days[d])}\n`;
     s += writeList("rules", c.workouts.rules);
     for (const r of c.routines) {
@@ -981,6 +1097,21 @@ focus = ${q(r.focus)}
 finisher = ${q(r.finisher)}
 ` + writeList("exercises", r.exercises);
     }
+  }
+  if (c.nutrition || c.meals.length) {
+    s += `
+# ------------------------------------------------------------
+#  NUTRITION
+#  Daily targets for the dashboard's Food tab and the nightly recap.
+#  The calculator on the Food tab fills these in for you.
+# ------------------------------------------------------------
+[nutrition]
+`;
+    const n = c.nutrition || {};
+    for (const k of ["calories", "protein", "weight_lb", "height_in", "age", "sex", "activity"]) {
+      if (n[k] !== undefined && n[k] !== "") s += `${k} = ${typeof n[k] === "number" ? n[k] : q(n[k])}\n`;
+    }
+    for (const m of c.meals) s += `\n[[meals]]\nname = ${q(m.name)}\ncalories = ${m.calories}\nprotein = ${m.protein}\n`;
   }
   return s;
 }
@@ -1007,8 +1138,12 @@ function normalize(raw) {
     workouts: {
       goal: String(raw.workouts?.goal ?? "Gym"),
       days: Object.fromEntries(WEEK.filter((d) => raw.workouts?.[d]).map((d) => [d, String(raw.workouts[d])])),
+      cycle: (Array.isArray(raw.workouts?.cycle) ? raw.workouts.cycle : []).map(String),
+      cycle_start: raw.workouts?.cycle_start ? String(raw.workouts.cycle_start) : "",
       rules: (Array.isArray(raw.workouts?.rules) ? raw.workouts.rules : []).map(String),
     },
+    nutrition: raw.nutrition ? Object.fromEntries(Object.entries(raw.nutrition).map(([k, v]) => [k, typeof v === "number" ? v : String(v)])) : null,
+    meals: (raw.meals || []).map((m) => ({ name: String(m.name ?? ""), calories: Number(m.calories ?? 0), protein: Number(m.protein ?? 0) })),
     routines: (raw.routines || []).map((r) => ({ name: String(r.name ?? ""), focus: String(r.focus ?? ""), finisher: String(r.finisher ?? ""),
       exercises: (Array.isArray(r.exercises) ? r.exercises : []).map(String) })),
   };
@@ -1046,6 +1181,10 @@ function validate(c) {
     rnames.add(n);
   });
   for (const [d, v] of Object.entries(c.workouts.days)) if (!rnames.has(v.trim().toLowerCase())) errs.push(`${DAY_LABEL[d]} is set to "${v}", but there's no routine with that name.`);
+  for (const v of c.workouts.cycle) if (v.toLowerCase() !== "rest" && !rnames.has(v.trim().toLowerCase())) errs.push(`The cycle has "${v}", but there's no routine with that name.`);
+  if (c.workouts.cycle.length && !/^\d{4}-\d{2}-\d{2}$/.test(c.workouts.cycle_start)) errs.push("The cycle needs a start date.");
+  if (c.nutrition) for (const k of ["calories", "protein"]) if (!(Number.isInteger(c.nutrition[k]) && c.nutrition[k] >= 0 && c.nutrition[k] <= 6000)) errs.push(`Daily ${k} target should be a whole number.`);
+  c.meals.forEach((m, i) => { if (!m.name.trim()) errs.push(`Quick-add meal #${i + 1} needs a name.`); if (!(m.calories >= 0 && m.protein >= 0)) errs.push(`"${m.name}" needs calories and protein as numbers.`); });
   return errs;
 }
 
@@ -1084,9 +1223,10 @@ async function fetchAll({ withConfig }) {
     stateText = await (await fetch("demo/state.json", { cache: "no-store" })).text();
     botRun = { at: Date.now() - 6 * 60000, ok: true, exact: true };
   } else {
-    const tasks = [gh("contents/state.json").catch(() => null), botStatus(), gh("contents/inbox.json").catch(() => null)];
+    const tasks = [gh("contents/state.json").catch(() => null), botStatus(), gh("contents/inbox.json").catch(() => null), gh("contents/food.json").catch(() => null)];
     if (withConfig) tasks.push(gh("contents/config.toml"));
-    const [st, run, ib, c] = await Promise.all(tasks);
+    const [st, run, ib, fd, c] = await Promise.all(tasks);
+    try { foodLog = fd ? JSON.parse(b64decode(fd.content)) : {}; } catch { foodLog = {}; }
     try { inbox = ib ? JSON.parse(b64decode(ib.content)) : []; } catch { inbox = []; }
     stateText = st ? b64decode(st.content) : "{}";
     botRun = run;
@@ -1127,7 +1267,7 @@ async function refresh() {
 // ---------- routing ----------
 function route() {
   const v = (location.hash || "#today").slice(1);
-  view = ["today", "stats", "schedule", "train", "coach", "settings"].includes(v) ? v : "today";
+  view = ["today", "food", "stats", "schedule", "train", "coach", "settings"].includes(v) ? v : "today";
   document.querySelectorAll(".view").forEach((s) => s.classList.toggle("hidden", s.dataset.view !== view));
   document.querySelectorAll("[data-v]").forEach((a) => a.classList.toggle("on", a.dataset.v === view));
   $("saveMsg").innerHTML = "";
@@ -1215,6 +1355,7 @@ function renderToday() {
   renderDayView(ds, now, next);
   if (ds !== now.date) renderDaySummary(ds, now);
   renderTodayWorkout(ds, now);
+  renderTodayFood(now);
 
   // streaks, most at stake first
   const goals = state.summary?.goals?.length ? state.summary.goals
@@ -1297,6 +1438,159 @@ function renderTodayWorkout(ds, now) {
     ${rt.finisher ? `<li><span>Finisher: ${esc(rt.finisher)}</span><span></span></li>` : ""}</ul>`;
 }
 
+// ---------- FOOD ----------
+let foodDay = null;
+const foodTargets = () => ({ cal: cfg.nutrition?.calories || 0, pro: cfg.nutrition?.protein || 0 });
+const foodItems = (ds) => (Array.isArray(foodLog[ds]) ? foodLog[ds] : []);
+const foodTotals = (ds) => foodItems(ds).reduce((a, x) => ({ cal: a.cal + (Number(x.cal) || 0), pro: a.pro + (Number(x.protein) || 0) }), { cal: 0, pro: 0 });
+async function saveFood(mutate, label) {
+  if (DEMO) return true;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      let cur = {}, fsha;
+      try { const f = await gh("contents/food.json"); fsha = f.sha; cur = JSON.parse(b64decode(f.content)); }
+      catch (e) { if (e.status !== 404) throw e; }
+      if (!cur || typeof cur !== "object" || Array.isArray(cur)) cur = {};
+      cur = mutate(cur);
+      const cutoff = addDays(nowP().date, -90);
+      for (const k of Object.keys(cur)) if (k < cutoff || !cur[k].length) delete cur[k];   // keep 90 days, like the bot
+      await gh("contents/food.json", { method: "PUT", body: JSON.stringify({
+        message: label, content: b64encode(JSON.stringify(cur, null, 1) + "\n"), ...(fsha ? { sha: fsha } : {}) }) });
+      foodLog = cur;
+      return true;
+    } catch (e) {
+      if (attempt < 2 && [409, 422].includes(e.status)) continue;
+      flash(`Couldn't save that: ${e.message}`, true);
+      return false;
+    }
+  }
+}
+async function logFood(ds, item) {
+  const entryNew = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: item.name, cal: Math.round(item.cal), protein: Math.round(item.protein), at: new Date().toISOString() };
+  const before = JSON.parse(JSON.stringify(foodLog));
+  foodLog = { ...foodLog, [ds]: [...foodItems(ds), entryNew] };
+  renderAll();
+  toast(`${item.name}: +${entryNew.cal} cal`, () => removeFood(ds, entryNew.id));
+  const ok = await saveFood((cur) => ({ ...cur, [ds]: [...(cur[ds] || []).filter((x) => x.id !== entryNew.id), entryNew] }), `Food: ${item.name} (${ds})`);
+  if (!ok) { foodLog = before; renderAll(); }
+}
+async function removeFood(ds, id) {
+  const before = JSON.parse(JSON.stringify(foodLog));
+  foodLog = { ...foodLog, [ds]: foodItems(ds).filter((x) => x.id !== id) };
+  renderAll();
+  const ok = await saveFood((cur) => ({ ...cur, [ds]: (cur[ds] || []).filter((x) => x.id !== id) }), `Food: remove an entry (${ds})`);
+  if (!ok) { foodLog = before; renderAll(); }
+}
+function totalsHtml(ds, big) {
+  const t = foodTotals(ds), g = foodTargets();
+  const left = g.cal - t.cal, over = g.cal && left < 0;
+  const pct = (a, b) => (b ? Math.min(100, Math.round((100 * a) / b)) : 0);
+  return `<div class="ft-big"><b>${t.cal.toLocaleString()}</b><span>${g.cal ? `of ${g.cal.toLocaleString()} cal` : "cal"}</span></div>
+    ${g.cal ? `<div class="ft-left ${over ? "over" : "ok"}">${over ? `${(-left).toLocaleString()} over` : `${left.toLocaleString()} left`}</div>` : `<div class="hint">Set a daily target below to see what's left.</div>`}
+    <div class="ft-bar${over ? " over" : ""}"><i style="width:${pct(t.cal, g.cal)}%"></i></div>
+    <div class="ft-row"><span>Protein</span><b>${t.pro} g${g.pro ? ` / ${g.pro} g` : ""}</b></div>
+    <div class="ft-bar pro" style="height:${big ? 10 : 8}px"><i style="width:${pct(t.pro, g.pro)}%"></i></div>`;
+}
+function renderTodayFood(now) {
+  const t = foodTotals(now.date);
+  $("todayFood").innerHTML = `<div class="cardhead"><h2>Food today</h2><span class="sub">${foodItems(now.date).length} logged</span>
+    <a class="btn" href="#food" style="padding:5px 10px;font-size:13px"><i class="ti ti-plus"></i> Log</a></div>${totalsHtml(now.date, false)}`;
+}
+function renderFood() {
+  const now = nowP(), ds = foodDay || now.date;
+  $("foodTitle").innerHTML = ds === now.date ? "Today" : `${esc(prettyDay(ds, { weekday: "long", month: "short", day: "numeric" }))}`;
+  $("foodTotals").innerHTML = totalsHtml(ds, true);
+  $("foodPresets").innerHTML = cfg.meals.length
+    ? cfg.meals.map((m, i) => `<button data-preset="${i}"><b>${esc(m.name)}</b><span>${m.calories} cal · ${m.protein} g protein</span></button>`).join("")
+    : `<p class="hint" style="margin:0;grid-column:1/-1">No quick-add meals yet. Add one by hand below and tick "save it as a quick-add meal," or list your usual meals for Claude.</p>`;
+  const items = foodItems(ds);
+  $("foodLog").innerHTML = items.length ? items.map((x) => `<div class="fl-row"><span class="tm">${new Date(x.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
+      <span class="nm">${esc(x.name)}</span><span class="mc">${x.cal} cal · ${x.protein} g</span>
+      <button data-rmfood="${esc(x.id)}" data-date="${ds}" aria-label="Remove ${esc(x.name)}"><i class="ti ti-x"></i></button></div>`).join("")
+    : `<p class="hint" style="margin:0">Nothing logged ${ds === now.date ? "yet today" : "this day"}.</p>`;
+  // last 7 days
+  const g = foodTargets(), days = Array.from({ length: 7 }, (_, i) => addDays(now.date, i - 6));
+  const tots = days.map((d) => foodTotals(d).cal);
+  const max = Math.max(g.cal || 0, ...tots, 1) * 1.1;
+  const logged = days.filter((d) => foodItems(d).length);
+  const avg = logged.length ? Math.round(logged.reduce((a, d) => a + foodTotals(d).cal, 0) / logged.length) : 0;
+  const under = logged.filter((d) => g.cal && foodTotals(d).cal <= g.cal).length;
+  $("foodWeek").innerHTML = `<div class="tf-row"><span>Average on logged days</span><b>${avg ? avg.toLocaleString() + " cal" : "–"}</b></div>
+    <div class="tf-row" style="margin-bottom:12px"><span>Days at or under target</span><b>${g.cal ? `${under} of ${logged.length}` : "–"}</b></div>
+    <div class="fw">${days.map((d, i) => `<div class="b"><div class="t">${g.cal ? `<div class="goal" style="bottom:${Math.round((100 * g.cal) / max)}%"></div>` : ""}
+      <div class="f${g.cal && tots[i] > g.cal ? " over" : ""}" style="height:${Math.round((100 * tots[i]) / max)}%"></div></div>
+      <span>${prettyDay(d, { weekday: "narrow" })}</span></div>`).join("")}</div>`;
+  // targets + calculator
+  const n = cfg.nutrition || {};
+  if (document.activeElement?.id !== "tCal") $("tCal").value = n.calories ?? "";
+  if (document.activeElement?.id !== "tPro") $("tPro").value = n.protein ?? "";
+  if (n.weight_lb && !$("cLb").value) {
+    $("cLb").value = n.weight_lb; $("cAge").value = n.age ?? ""; $("cSex").value = n.sex || "male";
+    if (n.height_in) { $("cFt").value = Math.floor(n.height_in / 12); $("cIn").value = n.height_in % 12; }
+    if (n.activity) $("cAct").value = String(n.activity);
+  }
+  renderCalc();
+  // meal editor
+  $("mealEditor").innerHTML = cfg.meals.length ? `<div class="me-head"><span>Meal</span><span>Calories</span><span>Protein</span><span></span></div>` +
+    cfg.meals.map((m, i) => `<div class="me-row" data-mi="${i}"><input data-mf="name" value="${esc(m.name)}"><input data-mf="calories" type="number" min="0" value="${m.calories}"><input data-mf="protein" type="number" min="0" value="${m.protein}">
+      <button data-mdel="${i}" aria-label="Delete ${esc(m.name)}"><i class="ti ti-trash"></i></button></div>`).join("")
+    : `<p class="hint" style="margin:0">None yet.</p>`;
+}
+function calcTargets() {
+  const lb = Number($("cLb").value), age = Number($("cAge").value), ft = Number($("cFt").value), inch = Number($("cIn").value || 0);
+  if (!(lb > 0 && age > 0 && ft > 0)) return null;
+  const kg = lb * 0.4536, cm = (ft * 12 + inch) * 2.54, act = Number($("cAct").value);
+  const bmr = 10 * kg + 6.25 * cm - 5 * age + ($("cSex").value === "female" ? -161 : 5);
+  const maint = Math.round((bmr * act) / 10) * 10;
+  return { maint, cal: Math.round((maint - 400) / 10) * 10, pro: Math.round((lb * 0.8) / 5) * 5, lb, age, height_in: ft * 12 + inch, sex: $("cSex").value, act };
+}
+function renderCalc() {
+  const r = calcTargets();
+  $("calcOut").innerHTML = r ? `<div class="calc-res">Maintenance: about <b>${r.maint.toLocaleString()}</b> cal/day.<br>
+      For steady fat loss (about 0.75 lb a week): <b>${r.cal.toLocaleString()} cal</b> and <b>${r.pro} g protein</b> a day.
+      <div class="row" style="margin-top:10px"><button class="primary" id="useCalc"><i class="ti ti-check"></i> Use these targets</button></div>
+      <div class="hint">An estimate from the Mifflin-St Jeor formula. If your weight doesn't move for 2–3 weeks, drop the target by about 150.</div></div>`
+    : `<div class="hint">Fill in your age, height, and weight to get your numbers.</div>`;
+}
+for (const id of ["cLb", "cAge", "cFt", "cIn", "cSex", "cAct"]) $(id).addEventListener("input", renderCalc);
+document.addEventListener("click", (e) => {
+  const fd = e.target.closest("[data-fd]");
+  if (fd) { const now = nowP(); const t = addDays(foodDay || now.date, Number(fd.dataset.fd)); foodDay = t >= now.date ? null : t; renderFood(); return; }
+  const pr = e.target.closest("[data-preset]");
+  if (pr) { const m = cfg.meals[Number(pr.dataset.preset)]; logFood(foodDay || nowP().date, { name: m.name, cal: m.calories, protein: m.protein }); return; }
+  const rm = e.target.closest("[data-rmfood]");
+  if (rm) { removeFood(rm.dataset.date, rm.dataset.rmfood); return; }
+  if (e.target.closest("#fAdd")) {
+    const name = $("fName").value.trim(), cal = Number($("fCal").value), pro = Number($("fPro").value || 0);
+    if (!name || !(cal >= 0) || $("fCal").value === "") { flash("Enter what you ate and its calories.", true); return; }
+    if ($("fSave").checked) { cfg.meals.push({ name, calories: Math.round(cal), protein: Math.round(pro) }); markDirty(); }
+    logFood(foodDay || nowP().date, { name, cal, protein: pro });
+    $("fName").value = $("fCal").value = $("fPro").value = ""; $("fSave").checked = false;
+    return;
+  }
+  if (e.target.closest("#useCalc")) {
+    const r = calcTargets(); if (!r) return;
+    cfg.nutrition = { ...(cfg.nutrition || {}), calories: r.cal, protein: r.pro, weight_lb: r.lb, height_in: r.height_in, age: r.age, sex: r.sex, activity: r.act };
+    markDirty(); renderFood(); flash("Targets set. Press Save at the bottom to keep them.");
+    return;
+  }
+  const md = e.target.closest("[data-mdel]");
+  if (md) { const m = cfg.meals[Number(md.dataset.mdel)]; if (confirm(`Delete "${m.name}" from quick-add?`)) { cfg.meals.splice(Number(md.dataset.mdel), 1); markDirty(); renderFood(); } }
+});
+document.addEventListener("input", (e) => {
+  if (view !== "food") return;
+  if (e.target.id === "tCal" || e.target.id === "tPro") {
+    cfg.nutrition = { ...(cfg.nutrition || {}), [e.target.id === "tCal" ? "calories" : "protein"]: e.target.value === "" ? NaN : Number(e.target.value) };
+    markDirty(); return;
+  }
+  const row = e.target.closest("[data-mi]");
+  if (row && e.target.dataset.mf) {
+    const m = cfg.meals[Number(row.dataset.mi)], f = e.target.dataset.mf;
+    m[f] = f === "name" ? e.target.value : Number(e.target.value);
+    markDirty();
+  }
+});
+
 // ---------- TRAIN tab ----------
 let trainDay = null, trainEditing = false;
 function renderTrain() {
@@ -1312,7 +1606,13 @@ function renderTrain() {
   }).join("");
   const opts = (cur) => `<option value="">Rest</option>` + cfg.routines.map((r) => `<option${r.name.toLowerCase() === String(cur || "").toLowerCase() ? " selected" : ""}>${esc(r.name)}</option>`).join("");
   $("splitEdit").classList.toggle("hidden", !trainEditing);
-  $("splitEdit").innerHTML = `<div class="split-edit-grid">${WEEK.map((d) => `<label>${DAY_LABEL[d]}<select data-sday="${d}">${opts(cfg.workouts.days[d])}</select></label>`).join("")}</div>
+  const cyc = cfg.workouts.cycle;
+  const todayIdx = cyc.length && cfg.workouts.cycle_start ? ((daysBetween(cfg.workouts.cycle_start, now.date) % cyc.length) + cyc.length) % cyc.length : 0;
+  $("splitEdit").innerHTML = cyc.length ? `<div class="hint" style="margin:12px 0 6px">Your cycle repeats in this order, whatever the weekday:</div>
+    <div class="cyc-edit">${cyc.map((v, i) => `<label>Day ${i + 1}<select data-cyc="${i}">${opts(v.toLowerCase() === "rest" ? "" : v)}</select></label>`).join("")}
+      <div class="cyc-btns"><button data-cycadd aria-label="Add a day"><i class="ti ti-plus"></i></button>${cyc.length > 1 ? `<button data-cycdel aria-label="Remove the last day"><i class="ti ti-minus"></i></button>` : ""}</div></div>
+    <label style="margin-top:10px">Today is<select id="cycToday">${cyc.map((v, i) => `<option value="${i}"${i === todayIdx ? " selected" : ""}>Day ${i + 1} (${esc(v)})</option>`).join("")}</select></label>`
+  : `<div class="split-edit-grid">${WEEK.map((d) => `<label>${DAY_LABEL[d]}<select data-sday="${d}">${opts(cfg.workouts.days[d])}</select></label>`).join("")}</div>
     <div class="row" style="margin-top:10px"><button id="addRoutine"><i class="ti ti-plus"></i> New routine</button></div>`;
 
   const ds = dsFor(day), rt = routineFor(ds), ri = rt ? cfg.routines.indexOf(rt) : -1;
@@ -1341,6 +1641,8 @@ function renderTrain() {
 }
 $("trainEdit").onclick = () => { trainEditing = !trainEditing; renderTrain(); };
 document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-cycadd]")) { cfg.workouts.cycle.push("Rest"); markDirty(); renderTrain(); return; }
+  if (e.target.closest("[data-cycdel]")) { cfg.workouts.cycle.pop(); markDirty(); renderTrain(); return; }
   const td = e.target.closest("[data-td]");
   if (td) { trainDay = td.dataset.td; renderTrain(); return; }
   const ex = e.target.closest(".ex[data-ex]");
@@ -1363,6 +1665,8 @@ document.addEventListener("input", (e) => {
   if (view !== "train") return;
   const sd = e.target.dataset.sday;
   if (sd) { if (e.target.value) cfg.workouts.days[sd] = e.target.value; else delete cfg.workouts.days[sd]; markDirty(); renderTrain(); return; }
+  if (e.target.dataset.cyc !== undefined) { cfg.workouts.cycle[Number(e.target.dataset.cyc)] = e.target.value || "Rest"; markDirty(); renderTrain(); return; }
+  if (e.target.id === "cycToday") { cfg.workouts.cycle_start = addDays(nowP().date, -Number(e.target.value)); markDirty(); renderTrain(); return; }
   if (e.target.matches("[data-rules]")) { cfg.workouts.rules = e.target.value.split("\n").map((x) => x.trim()).filter(Boolean); markDirty(); return; }
   const f = e.target.dataset.rf, box = e.target.closest("[data-ri]");
   if (f && box) {
@@ -1607,6 +1911,8 @@ document.addEventListener("click", (e) => {
 
 // ---------- workouts ----------
 function routineFor(ds) {
+  const slot = cycleSlot(ds);
+  if (slot !== null) return cfg.routines.find((r) => r.name.toLowerCase() === slot.toLowerCase()) || null;
   const n = cfg.workouts?.days?.[wdKey(ds)];
   return n ? cfg.routines.find((r) => r.name.toLowerCase() === n.toLowerCase()) || null : null;
 }
@@ -1827,6 +2133,7 @@ function renderAll() {
   if (view === "schedule") { renderBoard(); renderReminders(); }
   if (view === "coach") renderPers();
   if (view === "train") renderTrain();
+  if (view === "food") renderFood();
   if (view === "settings") renderSettings();
   markDirty();
 }
